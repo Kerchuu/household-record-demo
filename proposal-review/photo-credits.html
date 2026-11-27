@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Private review | Lacchi Software Co.</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f6f2; color: #222a2b; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(30rem, calc(100% - 3rem)); margin: 2rem 0; }
+    h1 { margin: 0 0 .5rem; font-size: 1.8rem; letter-spacing: -.04em; }
+    p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lacchi Software Co.</h1>
+    <p id="review-status" role="status">Opening the private review…</p>
+    <noscript>Enable JavaScript, then reopen the full review link.</noscript>
+  </main>
+  <script id="encrypted-review" type="application/octet-stream">VBHT2ZJmxnaK6CnTHMs0MRwBbO3t4kV6/xMABFR/WatwCkWHxxzS37XPpTzFNe2Okv0IhK8r+XeohdIYG9C0RK1Jzy0sRHgBTvGrv5/VM78e6d7ZU3nvljXM4hDY2S+PlQTFxQprkiX8+OomGaMVXD3hz8XOLHzfHPkN1i/Ouci9VC/7XuXpx0Z19zNxHWEhA0/GoaPKk937Hebrc6+t5Et3sjexj/yg+6az65HftfDQlKCn0nWgKqTElr0Uv0VOmZ+CO5zllXumDE9u/C29VtGv7GYgoCCOkWjvO7xRQI7V3U+S5Q6MaEh4e5INCkMhHr31g7HL39c9oW8D+Q1CP+7xw7x/9XBhbIK+3VlDKvNTodCd9GAohpcETotO0xZyyVWQ9xRk4hVU2FGFx/rHlCM4aymcXLc7LoCc+E7VB6d3htfgk6gDvc1qB3y2+eQmv/2J2akqqK9EgroLWsUllcgDsek7Mf0h+pjd6ljGY8WYRxAu4T2ZyFlzkj7WGG/BI7v5QoBMGytiy1TxNd5Su2HwvOBTJZ5ToZ7+MWeX3DIbWrkpPBrjLm/i/RgxtGKtpdmfyrXV9hizcmEuOrHOn/yyiJT7w0wT485mz9XUg9a6P2dHeKmoAm9ua06R37BLyuhrW9CN4kryGFnVjB884Wvr0ZyMdVwoZaw0C4rmBORNRs4f/rr8zzbx++cxTKP9EQr/WmSWe6jdUfqqqaxBfcIoEcJiNWfnz+LvT+ZKOj5tjF2OIKvgoQ6ia3TLlDMiy0QJI1k+aza34tqG4HEXf4UMKKQ3PktaVhdU9XRt8QAg/pCXlMyT+OB/kypnITJIoe47WKsG3OSBzubwZqHWnaWuBUwNsHIATdemeFNsRqmHtx++fAUM6IFFufiWpsm4rvfr74P9Xd75o6R/fnOZ4K6P56JHjR6MzYdF677S7qt1iqBJM5RrLjUNLxweFpix8UzTh1ZvcnV4rv5b++ktVeeRJ8tuCT65XBy0nnuQcIAwxEXlKhYl+vFrnAsXlRkEe2sY3vKcsMHBS8pC6QKdpZjA+moOJ7uclg==</script>
+  <script>
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#key=')) location.reload();
+    });
+    (async () => {
+      const status = document.getElementById('review-status');
+      const storageName = 'lacchi.encrypted-review.v1:' + "proposal-review";
+      const hash = location.hash;
+      const fromLink = hash.startsWith('#key=');
+      let token = fromLink ? hash.slice(5) : null;
+
+      if (fromLink) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      } else {
+        try { token = sessionStorage.getItem(storageName); } catch {}
+      }
+
+      if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        status.textContent = 'Open the complete review link you received to view this page.';
+        return;
+      }
+
+      const bytes = (base64) => Uint8Array.from(atob(base64), character => character.charCodeAt(0));
+      try {
+        const reviewKey = bytes(token.replaceAll('-', '+').replaceAll('_', '/') + '=');
+        const payload = bytes(document.getElementById('encrypted-review').textContent);
+        const page = decodeURIComponent(location.pathname.split('/').pop());
+        const extra = new TextEncoder().encode('lacchi.encrypted-review.v1:' + page);
+        const key = await crypto.subtle.importKey('raw', reviewKey, 'AES-GCM', false, ['decrypt']);
+        const plaintext = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: payload.subarray(0, 12), additionalData: extra },
+          key,
+          payload.subarray(12),
+        );
+        const content = new TextDecoder('utf-8', { fatal: true }).decode(plaintext);
+        try { sessionStorage.setItem(storageName, token); } catch {}
+        document.open();
+        document.write(content);
+        document.close();
+      } catch {
+        status.textContent = 'This review link could not be opened. Reopen the complete link you received.';
+      }
+    })();
+  </script>
+</body>
+</html>
