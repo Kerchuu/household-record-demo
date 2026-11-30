@@ -513,6 +513,292 @@
   [data-demo-skin] .top-left { gap: 5px; }
   [data-demo-skin="harbor"] .view-title { font-size: clamp(32px, 9.5vw, 48px); }
 }
+
+#crm-view .crm-history { overflow: hidden; }
+#crm-view .crm-history-head .field { margin: 0; }
+.company-decisions { border-top: 1px solid var(--line); }
+.company-decisions summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; min-height: 46px; color: var(--green); cursor: pointer; font-size: 14px; font-weight: 690; list-style: none; }
+.company-decisions summary::-webkit-details-marker { display: none; }
+.company-decisions summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translate(-3px, -2px) rotate(45deg); }
+.company-decisions[open] summary::after { transform: translate(-3px, 2px) rotate(225deg); }
+.company-decisions summary:hover { background: var(--skin-hover, var(--soft-green)); }
+.company-decisions summary:focus-visible { outline-offset: -3px; }
+.company-decision-details { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 4px 18px 16px; }
+.company-program-decisions h3 { font-size: 15px; margin-bottom: 5px; }
+.company-program-decisions dl { margin: 0; }
+.company-program-decisions dl > div { padding-top: 7px; margin-top: 7px; border-top: 1px solid var(--line); }
+.company-program-decisions dt { font-size: 13px; font-weight: 720; }
+.company-program-decisions dt span { font-weight: 500; color: var(--muted); padding-inline-start: 5px; }
+.company-program-decisions dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.decision-owner { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.crm-sample { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--line); background: var(--skin-hover, var(--soft-green)); }
+.crm-sample p { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 55ch; }
+.crm-sample strong { display: block; font-size: 14px; color: var(--ink); }
+.crm-sample .button { flex: 0 0 auto; white-space: normal; }
+#crm-view .report-panel { margin-top: 16px; }
+.report-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); background: var(--skin-hover, var(--soft-green)); }
+.report-totals > div { display: flex; flex-direction: column-reverse; min-width: 0; padding: 10px 18px 12px; }
+.report-totals > div + div { border-inline-start: 1px solid var(--line); }
+.report-totals dt { font-size: 13px; color: var(--muted); }
+.report-totals dd { margin: 0; color: var(--ink); font-size: 23px; font-weight: 720; line-height: 1.2; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+  .company-decisions summary, .company-decision-details, .crm-sample { padding-inline: 12px; }
+  .company-decision-details { grid-template-columns: 1fr; }
+  .crm-sample { align-items: start; flex-direction: column; gap: 8px; }
+  .report-totals > div { padding-inline: 9px; }
+  .report-totals dt { font-size: 12px; }
+  .report-totals dd { font-size: 20px; }
+}
+
+#portal-view .staff-queue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 17px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--skin-hover, #f8faf6);
+}
+
+#portal-view .staff-queue > div {
+  display: grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  padding: 6px 3px 8px;
+  color: var(--muted);
+}
+
+#portal-view .staff-queue > div + div { border-left: 1px solid var(--line); }
+#portal-view .staff-queue dd {
+  grid-row: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 740;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.13;
+}
+
+#portal-view .staff-queue dt { font-size: 12px; font-weight: 660; line-height: 1.25; }
+#portal-view .staff-queue [data-review-stage="exception"] dd { color: var(--amber-text); }
+#portal-view .staff-queue [data-review-stage="decided"] dd { color: var(--green); }
+#portal-view .staff-queue-stage { display: inline-flex; gap: 4px; align-items: center; color: var(--green); font-weight: 700; }
+#portal-view .staff-queue-stage::before { content: ""; width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: currentColor; }
+#portal-view .staff-queue-stage[data-review-stage="exception"] { color: var(--amber-text); }
+#portal-view .staff-queue-stage[data-review-stage="ready"] { color: var(--muted); }
+
+#portal-view .year-cards { grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr); }
+#portal-view .year-card { gap: 10px; padding: 14px; justify-content: start; }
+#portal-view .year-card:not(.is-current) { align-self: start; }
+#portal-view .year-card .status { margin: 0; }
+#portal-view .year-card .year-card-top { min-height: 25px; }
+
+#portal-view .staff-next-step {
+  display: grid;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid var(--skin-selection-line, #d3e0cf);
+}
+
+#portal-view .staff-next-step h4 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.3; }
+#portal-view .staff-next-step[data-review-stage="exception"] h4 { color: var(--amber-text); }
+#portal-view .staff-next-step p { color: var(--muted); line-height: 1.4; }
+#portal-view .staff-step-actions { display: flex; flex-wrap: wrap; gap: 4px 11px; align-items: center; margin-top: 7px; }
+#portal-view .staff-step-actions .button { min-height: 44px; }
+#portal-view .staff-step-actions .staff-revise,
+#portal-view .staff-step-actions .staff-revise:disabled:hover {
+  color: var(--green);
+  border-color: transparent;
+  background: transparent;
+}
+
+#portal-view .staff-step-actions .staff-revise:hover { color: var(--green); background: var(--soft-green); }
+#portal-view .staff-step-actions .staff-revise:disabled { color: var(--muted); opacity: .8; }
+#portal-view .staff-step-actions .staff-revise:disabled:hover { color: var(--muted); }
+
+#portal-view .staff-evidence {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--skin-hover, #f5f8f2);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#portal-view .staff-evidence summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 10px 13px;
+  color: var(--green);
+  font-weight: 680;
+  cursor: pointer;
+  list-style: none;
+}
+
+#portal-view .staff-evidence summary::-webkit-details-marker { display: none; }
+#portal-view .staff-evidence summary::after { content: ""; flex: 0 0 7px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translate(-3px, -2px) rotate(45deg); }
+#portal-view .staff-evidence[open] summary::after { transform: translate(-3px, 2px) rotate(225deg); }
+#portal-view .staff-evidence summary:hover { background: var(--skin-selected, var(--soft-green)); }
+#portal-view .staff-evidence summary:focus-visible { outline-offset: -3px; }
+#portal-view .staff-evidence div { padding: 0 13px 10px; overflow-wrap: anywhere; }
+#portal-view .staff-evidence p + p { margin-top: 4px; }
+
+@media (max-width: 750px) {
+  #portal-view .year-cards { grid-template-columns: minmax(0, 1fr); }
+  #portal-view .year-card { min-height: 0; }
+}
+
+@media (max-width: 621px) {
+  #portal-view .staff-queue { margin-inline: 17px; }
+  #portal-view .staff-queue > div { padding-block: 7px; }
+  #portal-view .staff-step-actions { column-gap: 5px; }
+}
+
+/* Native Harbor controls. The platform picker remains available as a fallback. */
+[data-demo-skin="harbor"] select:not([multiple], [size]) {
+  --select-line: #6b8792;
+  --select-arrow: #315d68;
+  --select-choice: #dcefeb;
+  appearance: none;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid var(--select-line);
+  border-radius: 8px;
+  background-color: var(--skin-input);
+  background-image: linear-gradient(45deg, transparent 50%, var(--select-arrow) 51%),
+    linear-gradient(135deg, var(--select-arrow) 50%, transparent 51%);
+  background-position: right 17px center, right 12px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  color: var(--ink);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) and (forced-colors: none) {
+  [data-demo-skin="harbor"] select:not([multiple], [size], :disabled):hover {
+    border-color: var(--green);
+    background-color: var(--skin-hover);
+  }
+}
+
+[data-demo-skin="harbor"] select:not([multiple], [size]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+[data-demo-skin="harbor"] select:not([multiple], [size]):disabled {
+  background-color: var(--skin-disabled-bg);
+  color: var(--skin-disabled-text);
+  cursor: default;
+  opacity: 1;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  @media (forced-colors: none) {
+    [data-demo-skin="harbor"] select:not([multiple], [size]),
+    [data-demo-skin="harbor"] select:not([multiple], [size])::picker(select) {
+      appearance: base-select;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) {
+      gap: 10px;
+      padding-inline: 12px;
+      background-image: none;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size])::picker-icon {
+      content: "";
+      align-self: center;
+      flex: none;
+      inline-size: 8px;
+      block-size: 8px;
+      margin-block-start: -3px;
+      border: solid var(--select-arrow);
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]):open {
+      border-color: var(--green);
+      background-color: var(--skin-hover);
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]):open::picker-icon {
+      margin-block-start: 3px;
+      transform: rotate(225deg);
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size])::picker(select) {
+      max-block-size: min(326px, 50dvh);
+      margin-block: 5px;
+      padding: 4px;
+      border: 1px solid var(--select-line);
+      border-radius: 11px;
+      background: var(--panel);
+      box-shadow: 0 10px 28px #112e3c26, 0 2px 5px #112e3c12;
+      color: var(--ink);
+      overscroll-behavior: contain;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option {
+      min-block-size: 44px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      gap: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option:checked {
+      background: var(--select-choice);
+      font-weight: 650;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--green);
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option:not(:disabled):hover {
+      background: var(--skin-selected);
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option:focus-visible {
+      background: var(--skin-hover);
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    [data-demo-skin="harbor"] select:not([multiple], [size]) option:disabled {
+      color: var(--skin-disabled-text);
+      cursor: default;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  [data-demo-skin="harbor"] select:not([multiple], [size]) {
+    appearance: auto;
+    padding-inline: 12px;
+    border-color: ButtonText;
+    background-image: none;
+  }
+
+  [data-demo-skin="harbor"] select:not([multiple], [size]):focus-visible {
+    outline-color: Highlight;
+  }
+
+  [data-demo-skin="harbor"] select:not([multiple], [size]):disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
 </style>
 </head>
 <body>
@@ -677,21 +963,29 @@
         <div id="crm-view" hidden>
           <header class="page-intro">
             <h1 id="crm-title" class="view-title" tabindex="-1">CRM and database</h1>
-            <p class="lede">See each company’s eligibility by program and year. Staff decisions appear here and in the annual report.</p>
+            <p class="lede">Compare years for one company, or run an annual report for a whole program.</p>
           </header>
           <section class="panel crm-history" aria-labelledby="company-history-title">
             <header class="crm-history-head">
-              <div><h2 id="company-history-title">Company eligibility history</h2><p>Choose a company to compare its program records across years.</p></div>
+              <div><h2 id="company-history-title">Company eligibility history</h2><p id="company-change-summary" aria-live="polite"></p></div>
               <div class="field"><label for="history-company">Company</label><select id="history-company"></select></div>
             </header>
             <table class="history-table" aria-label="Company eligibility by program and year">
               <thead><tr><th scope="col">Program</th><th scope="col">2026 <span class="year-state"><i class="lock" aria-hidden="true"></i>Locked</span></th><th scope="col">2027 <span class="year-state">Current year</span></th></tr></thead>
               <tbody id="history-rows"></tbody>
             </table>
+            <details class="company-decisions">
+              <summary>Decision details</summary>
+              <div id="company-decision-details" class="company-decision-details"></div>
+            </details>
+            <div class="crm-sample">
+              <p><strong>Try a staff update</strong> Open Juniper Ridge Foods and see how a new decision carries into the report.</p>
+              <button class="button secondary" type="button" id="crm-open-staff-review">Open sample staff review</button>
+            </div>
           </section>
           <section class="panel report-panel" aria-labelledby="annual-report-title">
             <div class="report-controls">
-              <div><h2 id="annual-report-title" tabindex="-1">Annual report</h2><p>Filter by program and year. Select Eligible to list only qualifying exporters.</p></div>
+              <div><h2 id="annual-report-title" tabindex="-1">Annual report</h2><p>Choose a program and year. Use the eligibility filter to narrow the download.</p></div>
               <div class="report-filters">
                 <div class="field"><label for="report-program">Program</label><select id="report-program"><option value="costshare">50% CostShare</option><option value="global-events">Global Events</option></select></div>
                 <div class="field"><label for="report-year">Program year</label><select id="report-year"><option value="2027">2027</option><option value="2026">2026</option></select></div>
@@ -699,6 +993,12 @@
                 <button id="download-report" type="button" class="button"><span aria-hidden="true">↓</span> Download CSV</button>
               </div>
             </div>
+            <dl class="report-totals" aria-label="Totals for the chosen program and year">
+              <div><dt>Exporters</dt><dd data-report-total="all">0</dd></div>
+              <div><dt>Eligible</dt><dd data-report-total="Eligible">0</dd></div>
+              <div><dt>Pending</dt><dd data-report-total="Pending">0</dd></div>
+              <div><dt>Ineligible</dt><dd data-report-total="Ineligible">0</dd></div>
+            </dl>
             <div class="report-topline"><h3 id="report-preview-title">Report preview</h3><p id="report-total" aria-live="polite"></p></div>
             <table class="report-table" aria-label="Annual eligibility report preview">
               <thead><tr><th scope="col">Exporter</th><th scope="col">Eligibility</th><th scope="col">Exception</th><th scope="col">Decision recorded</th></tr></thead>
@@ -706,7 +1006,6 @@
             </table>
             <p class="report-summary">The CSV uses the selected filters and includes the recording staff member and timestamp in UTC.</p>
           </section>
-          <div class="view-next"><button class="button secondary" type="button" id="crm-open-staff-review">Open sample staff review</button></div>
         </div>
 
         <div id="portal-view" hidden>
@@ -732,6 +1031,11 @@
                 <h2 id="directory-title">Exporter directory</h2>
                 <span id="exporter-count" class="count" aria-live="polite"></span>
               </header>
+              <dl class="staff-queue" id="staff-queue" aria-label="2027 review queue">
+                <div data-review-stage="exception"><dt>Exception</dt><dd id="staff-exception-count">0</dd></div>
+                <div data-review-stage="ready"><dt>Ready</dt><dd id="staff-ready-count">0</dd></div>
+                <div data-review-stage="decided"><dt>Decided</dt><dd id="staff-decided-count">0</dd></div>
+              </dl>
               <div class="search">
                 <label for="exporter-search" class="sr-only">Search exporters</label>
                 <input id="exporter-search" type="search" autocomplete="off" placeholder="Search name or ID">
@@ -910,48 +1214,72 @@
       toastTimer = setTimeout(() => { toast.textContent = ""; }, 5000);
     }
 
+    const staffReviewStages = {
+      exception: { label: "Exception", heading: "Registration needs verification", instruction: "Review the 2027 business registration to unlock the eligibility decision." },
+      ready: { label: "Ready", heading: "Ready for a decision", instruction: "Record the eligibility status and the reason for your decision." },
+      decided: { label: "Decided", heading: "Decision recorded", instruction: "See who recorded the decision, when it was made, and why." }
+    };
+
+    function staffReviewStage(exporterId) {
+      if (exporterId === CASE_EXPORTER_ID && state.exception.status === "Open") return "exception";
+      return state.decisions[COSTSHARE][CURRENT_YEAR][exporterId].status === "Pending" ? "ready" : "decided";
+    }
+
     function renderDirectory() {
       const phrase = search.value.toLowerCase().trim();
       const filtered = EXPORTERS.filter((item) => `${item.name} ${item.id}`.toLowerCase().includes(phrase));
       if (!filtered.some((item) => item.id === selectedId)) selectedId = null;
+      const counts = { exception: 0, ready: 0, decided: 0 };
+      for (const exporter of EXPORTERS) counts[staffReviewStage(exporter.id)]++;
+      for (const [stage, count] of Object.entries(counts)) get(`staff-${stage}-count`).textContent = count;
       get("exporter-count").textContent = `${filtered.length} ${filtered.length === 1 ? "exporter" : "exporters"}`;
-      directory.innerHTML = filtered.length ? filtered.map((item) => `
+      directory.innerHTML = filtered.length ? filtered.map((item) => {
+        const stage = staffReviewStage(item.id);
+        return `
         <li><button type="button" class="exporter-row" data-exporter="${item.id}" aria-pressed="${item.id === selectedId}">
           <span class="initials" aria-hidden="true">${item.initials}</span>
-          <span><strong>${item.name}</strong><small>${item.id} · ${item.location}</small></span>
+          <span><strong>${item.name}</strong><small>${item.id} · ${item.location}</small><small class="staff-queue-stage" data-review-stage="${stage}">${staffReviewStages[stage].label}</small></span>
           <span class="chevron" aria-hidden="true">›</span>
-        </button></li>`).join("") : '<li class="directory-empty"><strong>No matching exporters</strong>Try another name or exporter ID.</li>';
+        </button></li>`;
+      }).join("") : '<li class="directory-empty"><strong>No matching exporters</strong>Try another name or exporter ID.</li>';
     }
 
     function renderYearCards(exporter) {
       const past = state.decisions[COSTSHARE][CLOSED_YEAR][exporter.id];
       const current = state.decisions[COSTSHARE][CURRENT_YEAR][exporter.id];
-      const hasException = exporter.id === CASE_EXPORTER_ID;
-      const needsReview = hasException && state.exception.status === "Open";
-      const exceptionText = needsReview ? `
-        <div class="exception" id="registration-exception">
-          <span aria-hidden="true" class="exception-icon">!</span>
-          <div class="exception-content"><strong>Registration needs verification</strong><p>Review the 2027 business registration before changing eligibility.</p></div>
-          <button id="review-exception" type="button" class="button secondary" data-record-action="exception">Review exception</button>
-        </div>` : `
-        <div class="exception is-resolved" id="registration-exception">
-          <span aria-hidden="true" class="exception-icon">✓</span>
-          <div class="exception-content"><strong>Registration exception resolved</strong><p>${escape(state.exception.actor)} verified the 2027 registration.</p></div>
-        </div>`;
+      const stage = staffReviewStage(exporter.id);
+      const next = staffReviewStages[stage];
+      const changeClasses = stage === "ready" ? "button edit-button" : "button staff-revise";
+      const changeButton = `<button id="change-eligibility" type="button" class="${changeClasses}" data-record-action="change" ${stage === "exception" ? 'disabled aria-describedby="staff-decision-instruction"' : ""}>Change eligibility</button>`;
+      const reviewButton = '<button id="review-exception" type="button" class="button" data-record-action="exception">Review exception</button>';
+      const activityButton = '<button id="view-decision-activity" type="button" class="button" data-record-action="activity" aria-controls="record-activity">View activity</button>';
+      const preferredAction = stage === "exception" ? reviewButton : stage === "decided" ? activityButton : "";
+      const verification = state.exception;
+      const seenAt = Number.isFinite(Date.parse(verification.at)) ? ` · ${timestamp(verification.at)}` : "";
+      const evidence = exporter.id === CASE_EXPORTER_ID && verification.status === "Resolved" ? `
+        <details class="staff-evidence" id="registration-exception">
+          <summary>Registration exception resolved</summary>
+          <div><p>${escape(verification.actor ?? "Simulated staff member")} verified the 2027 business registration${seenAt}.</p>
+          <p>${escape(verification.note ?? "")}</p></div>
+        </details>` : "";
       return `
         <div class="year-cards">
           <section class="year-card" aria-label="2026 eligibility">
             <div class="year-card-top"><h3>${CLOSED_YEAR}</h3><span class="year-state"><i class="lock" aria-hidden="true"></i>Locked</span></div>
             ${badge(past.status)}
-            <p>Closed-year record</p>
+            <p>Kept as recorded for reporting.</p>
           </section>
           <section class="year-card is-current" aria-label="2027 eligibility">
             <div class="year-card-top"><h3>${CURRENT_YEAR}</h3><span class="year-state">Current year</span></div>
             ${badge(current.status)}
-            <button id="change-eligibility" type="button" class="button edit-button" data-record-action="change" ${needsReview ? 'disabled aria-describedby="registration-exception"' : ""}>Change eligibility</button>
+            <section class="staff-next-step" data-review-stage="${stage}" aria-labelledby="staff-decision-heading">
+              <h4 id="staff-decision-heading">${next.heading}</h4>
+              <p id="staff-decision-instruction">${next.instruction}</p>
+              <div class="staff-step-actions">${preferredAction}${changeButton}</div>
+            </section>
           </section>
         </div>
-        ${hasException ? exceptionText : ""}`;
+        ${evidence}`;
     }
 
     function renderTimeline(exporter) {
@@ -993,11 +1321,25 @@
 
     function renderHistory() {
       const company = historyCompany.value;
-      get("history-rows").innerHTML = PROGRAMS.map(({ id, name }) => {
-        const record = state.decisions[id];
+      const history = PROGRAMS.map(({ id, name }) => ({
+        name,
+        previous: state.decisions[id][CLOSED_YEAR][company],
+        current: state.decisions[id][CURRENT_YEAR][company]
+      }));
+      const changes = history.filter(({ previous, current }) => previous.status !== current.status).length;
+      get("company-change-summary").textContent = changes
+        ? `${changes} of ${history.length} program statuses changed since ${CLOSED_YEAR}.`
+        : `Eligibility stayed the same in both programs since ${CLOSED_YEAR}.`;
+      get("history-rows").innerHTML = history.map(({ name, previous, current }) => {
         return `<tr><th scope="row">${name}</th>
-          <td>${badge(record[CLOSED_YEAR][company].status)}</td>
-          <td>${badge(record[CURRENT_YEAR][company].status)}</td></tr>`;
+          <td>${badge(previous.status)}</td><td>${badge(current.status)}</td></tr>`;
+      }).join("");
+      get("company-decision-details").innerHTML = history.map(({ name, previous, current }) => {
+        const years = [[CLOSED_YEAR, previous], [CURRENT_YEAR, current]].map(([year, entry]) => `<div>
+          <dt>${year} <span>${escape(entry.status)}</span></dt>
+          <dd><span class="decision-owner">${escape(entry.actor)} · ${timestamp(entry.at)}</span> ${escape(entry.reason)}</dd>
+        </div>`).join("");
+        return `<section class="company-program-decisions"><h3>${escape(name)}</h3><dl>${years}</dl></section>`;
       }).join("");
     }
 
@@ -1009,20 +1351,28 @@
       };
     }
 
-    function compileReport({ program, year, status }) {
+    function reportForProgramYear({ program, year }) {
       return EXPORTERS.map((exporter) => ({
         exporter,
         decision: state.decisions[program.id][year][exporter.id],
         exception: program.id === COSTSHARE && year === CURRENT_YEAR && exporter.id === CASE_EXPORTER_ID ? state.exception : null
-      })).filter((row) => !status || row.decision.status === status);
+      }));
+    }
+
+    function filterReport(rows, status) {
+      return status ? rows.filter(({ decision }) => decision.status === status) : rows;
     }
 
     function renderReport() {
       const filters = reportFilters();
-      const rows = compileReport(filters);
+      const all = reportForProgramYear(filters);
+      const rows = filterReport(all, filters.status);
+      for (const metric of document.querySelectorAll("[data-report-total]")) {
+        const kind = metric.dataset.reportTotal;
+        metric.textContent = kind === "all" ? all.length : filterReport(all, kind).length;
+      }
       get("report-preview-title").textContent = `${filters.year} report preview`;
-      const eligible = rows.filter((row) => row.decision.status === "Eligible").length;
-      get("report-total").textContent = `${filters.program.name} · ${rows.length} ${rows.length === 1 ? "exporter" : "exporters"} · ${eligible} eligible`;
+      get("report-total").textContent = `${filters.program.name} · Showing ${rows.length} of ${all.length} exporters`;
       get("report-rows").innerHTML = rows.length ? rows.map(({ exporter, decision, exception }) => `<tr>
         <th scope="row">${exporter.name}<small>${exporter.id} · ${exporter.location}</small></th>
         <td>${badge(decision.status)}</td>
@@ -1041,7 +1391,7 @@
       const filters = reportFilters();
       const generated = new Date().toISOString();
       const columns = ["Program", "Program year", "Exporter ID", "Exporter", "State", "Eligibility", "Decision by", "Decision time (UTC)", "Decision reason", "Exception", "Exception resolved by", "Exception resolved time (UTC)", "Exception note", "Generated time (UTC)", "Data mode"];
-      const rows = compileReport(filters).map(({ exporter, decision, exception }) => [
+      const rows = filterReport(reportForProgramYear(filters), filters.status).map(({ exporter, decision, exception }) => [
         filters.program.name, filters.year, exporter.id, exporter.name, exporter.location, decision.status, decision.actor, decision.at, decision.reason,
         exception?.status ?? "None", exception?.actor, exception?.at, exception?.note, generated, "Synthetic"
       ]);
@@ -1205,7 +1555,7 @@
       persist(next);
       dialog.close();
       refreshData();
-      (get("change-eligibility") ?? get("record-title")).focus({ preventScroll: true });
+      (get("view-decision-activity") ?? get("change-eligibility") ?? get("record-title")).focus({ preventScroll: true });
       announce(message);
     }
 
@@ -1221,12 +1571,12 @@
     record.addEventListener("click", (event) => {
       const tab = event.target.closest("[data-tab]");
       const action = event.target.closest("[data-record-action]");
-      if (tab) {
-        activeTab = tab.dataset.tab;
+      const destination = tab?.dataset.tab ?? (action?.dataset.recordAction === "activity" ? "activity" : null);
+      if (destination) {
+        activeTab = destination;
         renderRecord();
         get(`tab-${activeTab}`).focus({ preventScroll: true });
-      }
-      if (action && !action.disabled) openDialog(action.dataset.recordAction);
+      } else if (action && !action.disabled) openDialog(action.dataset.recordAction);
     });
     record.addEventListener("keydown", (event) => {
       if (!event.target.matches("[data-tab]") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
