@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="desk">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#112a38">
-  <meta name="description" content="A synthetic demonstration of evidence-linked label review and second review.">
+  <meta name="description" content="A guided demonstration of pesticide label review using one fictional record.">
   <meta name="robots" content="noindex, nofollow">
   <title>Label review demo | Lacchi Software</title>
   <style>
@@ -143,7 +143,7 @@
     .activity li { display: grid; grid-template-columns: minmax(100px, 172px) minmax(0, 1fr); gap: 10px; min-width: 0; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
     .activity time { color: var(--muted); font: .75rem/1.5 var(--mono); }
     .activity li span { font-size: .84rem; }
-    dialog { width: min(100% - 24px, 535px); max-height: calc(100% - 24px); border: 0; border-radius: 12px; padding: 23px; color: var(--ink); background: white; box-shadow: 0 24px 60px #102c3933; overflow: auto; }
+    dialog { width: min(100% - 24px, 535px); max-height: calc(100% - 24px); border: 0; border-radius: 12px; padding: 23px; color: var(--ink); background: white; box-shadow: 0 24px 60px #0003; overflow: auto; }
     dialog::backdrop { background: #102a39ad; }
     dialog h2 { font-size: 1.35rem; letter-spacing: -.02em; }
     dialog p { color: var(--muted); font-size: .87rem; margin-top: 6px; }
@@ -197,6 +197,390 @@
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
       .button:active:not(:disabled) { transform: none; }
     }
+
+    .case-intro { min-width: 0; }
+    .case-header .demo-intro { max-width: 60ch; margin-top: 9px; }
+    .view-controls { flex: 0 0 auto; min-width: 0; }
+    .view-controls > span { display: block; margin-bottom: 5px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .view-switcher { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); border: 1px solid var(--line); border-radius: 8px; background: var(--view-panel, var(--white)); padding: 3px; gap: 2px; }
+    .view-switcher button { min-height: 44px; padding: 5px 10px; color: var(--muted); border: 1px solid transparent; border-radius: 5px; background: transparent; font-size: .8rem; font-weight: 650; }
+    .view-switcher button:hover { color: var(--ink); }
+    .view-switcher button[aria-pressed="true"] { color: var(--teal-dark); background: var(--view-tint, var(--teal-pale)); border-color: var(--line); }
+    .walkthrough { margin-bottom: 20px; padding: 16px 19px 18px; border: 1px solid var(--line); border-radius: var(--view-radius, 12px); background: var(--view-panel, var(--white)); }
+    .guide-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; margin-bottom: 10px; }
+    .guide-head h2 { font-size: 1rem; font-weight: 710; }
+    #guide-progress { color: var(--muted); font: .76rem var(--mono); }
+    .walkthrough .progress { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+    .walkthrough .progress li { min-height: 40px; }
+    .guide-next { display: flex; align-items: center; justify-content: space-between; gap: 12px 22px; }
+    .guide-copy { min-width: 0; }
+    .guide-copy h3 { font-size: 1.04rem; font-weight: 710; }
+    .guide-copy p { color: var(--muted); max-width: 65ch; margin-top: 3px; font-size: .88rem; }
+    #guide-action { flex: 0 0 auto; }
+    .review-role-bar { display: flex; align-items: center; padding: 11px 21px 0; }
+    .review-role-bar .role-selector { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+    .review-role-bar .segments button { min-height: 40px; }
+    .source-next { align-self: start; margin: -5px 25px 15px; }
+    .export-summary { flex-basis: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2px 0 0; border: 1px solid var(--line); border-radius: var(--view-radius, 8px); background: var(--view-panel, var(--white)); }
+    .export-summary > div { padding: 11px 14px; min-width: 0; }
+    .export-summary > div + div { border-left: 1px solid var(--line); }
+    .export-summary dt { color: var(--muted); font-size: .77rem; }
+    .export-summary dd { margin: 4px 0 0; font-size: .94rem; font-weight: 700; }
+    .json-preview { flex-basis: 100%; min-width: 0; }
+    .json-preview summary { display: list-item; width: fit-content; min-height: 44px; line-height: 44px; cursor: pointer; color: var(--teal-dark); font-size: .88rem; font-weight: 650; }
+    .json-preview pre { max-height: 18rem; overflow: auto; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--view-radius, 8px); background: var(--view-panel, var(--white)); white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.55 var(--mono); }
+    .json-preview pre:focus-visible, .json-preview summary:focus-visible { outline: 3px solid var(--view-focus, #177a72); outline-offset: 3px; }
+    .view-switcher button:focus-visible, #guide-action:focus-visible { outline-color: var(--view-focus, #177a72); }
+    @media (max-width: 980px) {
+      .view-switcher button { padding-inline: 7px; }
+      .review-role-bar { padding-inline: 14px; }
+      .source-next { margin-inline: 17px; }
+    }
+    @media (max-width: 740px) {
+      .view-controls { width: 100%; }
+      .view-switcher { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .walkthrough { padding: 13px; }
+      .walkthrough .progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .walkthrough .progress li:nth-child(3) { border-left: 0; }
+      .walkthrough .progress li:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .guide-next { display: grid; grid-template-columns: minmax(0, 1fr); }
+      #guide-action { width: 100%; }
+      .review-role-bar .role-selector { width: 100%; }
+      .export-summary > div { padding: 8px; }
+    }
+
+    /* FOUR_WORKSPACE_VIEWS_START */
+/* The four views share the same review controls, fields and source document. */
+html[data-view] {
+  --view-surface: #ffffff;
+  --view-subtle: #e9f3ef;
+  --view-source: #e4efeb;
+  --view-paper: #fdfefd;
+  --view-focus: #117064;
+  --view-chrome: #13373b;
+  --view-chrome-ink: #f3fafa;
+  --view-chrome-muted: #c0dad6;
+  --view-chrome-line: #789f99;
+  --view-on-accent: #ffffff;
+  --view-panel: var(--view-surface);
+  --view-panel-muted: var(--view-subtle);
+  --view-tint: var(--teal-pale);
+  --view-evidence: #ddf0e8;
+  --view-evidence-border: #98c7ba;
+  --view-radius: 12px;
+  --view-button-radius: 8px;
+  --view-paper-radius: 4px;
+  --view-shadow: 0 8px 21px #183b3214;
+  --view-selection: #bfe8d9;
+  --view-backdrop: #123538b8;
+  color-scheme: light;
+}
+
+html[data-view="desk"] {
+  --ink: #172f33;
+  --muted: #4c6868;
+  --teal: #086159;
+  --teal-dark: #07534b;
+  --teal-pale: #e3f2ec;
+  --canvas: #f0f6f3;
+  --line: #cedfd8;
+  --amber: #74400a;
+  --amber-pale: #fff3df;
+  --amber-line: #dfc69b;
+}
+
+html[data-view="ledger"] {
+  --ink: #202d45;
+  --muted: #4d6079;
+  --teal: #294f92;
+  --teal-dark: #234176;
+  --teal-pale: #e7effc;
+  --canvas: #edf1f7;
+  --line: #c8d3e4;
+  --amber: #715018;
+  --amber-pale: #fff2d9;
+  --amber-line: #dac192;
+  --error: #a12c49;
+  --view-subtle: #e5ecf7;
+  --view-source: #e0e8f4;
+  --view-paper: #fafeff;
+  --view-focus: #345ea8;
+  --view-chrome: #263d62;
+  --view-chrome-ink: #ffffff;
+  --view-chrome-muted: #d6e2f7;
+  --view-chrome-line: #829ac0;
+  --view-evidence: #e2ecff;
+  --view-evidence-border: #a0b8df;
+  --view-radius: 3px;
+  --view-button-radius: 3px;
+  --view-paper-radius: 0;
+  --view-shadow: 0 5px 15px #293f621a;
+  --view-selection: #c8d9fc;
+  --view-backdrop: #172b4cba;
+}
+
+html[data-view="casefile"] {
+  --ink: #372c27;
+  --muted: #66564b;
+  --teal: #8a3b36;
+  --teal-dark: #702e2b;
+  --teal-pale: #f6e7e0;
+  --canvas: #f7f2e8;
+  --line: #d9cbbb;
+  --amber: #724515;
+  --amber-pale: #fbefd6;
+  --amber-line: #dfc597;
+  --error: #952c27;
+  --view-surface: #fffdf8;
+  --view-subtle: #f0eade;
+  --view-source: #efe7db;
+  --view-paper: #fffdf7;
+  --view-focus: #9b4638;
+  --view-chrome: #ebdfcf;
+  --view-chrome-ink: #412f2a;
+  --view-chrome-muted: #604a42;
+  --view-chrome-line: #a98b77;
+  --view-evidence: #f6e6dd;
+  --view-evidence-border: #d8aaa0;
+  --view-radius: 2px;
+  --view-button-radius: 5px;
+  --view-paper-radius: 1px;
+  --view-shadow: 0 7px 20px #582b1f14;
+  --view-selection: #f0cfc3;
+  --view-backdrop: #3e2924b8;
+  --view-serif: Georgia, "Times New Roman", serif;
+}
+
+html[data-view="night"] {
+  --ink: #ecf4f6;
+  --muted: #adc3cc;
+  --teal: #75e3cb;
+  --teal-dark: #a7f0e0;
+  --teal-pale: #1a3b3d;
+  --canvas: #101a24;
+  --line: #39525c;
+  --amber: #ffe0a4;
+  --amber-pale: #3b3123;
+  --amber-line: #8a6837;
+  --error: #ffaaa5;
+  --view-surface: #192733;
+  --view-subtle: #223543;
+  --view-source: #152431;
+  --view-paper: #253946;
+  --view-focus: #9bf9e1;
+  --view-chrome: #0c151f;
+  --view-chrome-ink: #e7f8f6;
+  --view-chrome-muted: #b3d4d0;
+  --view-chrome-line: #4e796f;
+  --view-on-accent: #102a2b;
+  --view-evidence: #21524f;
+  --view-evidence-border: #4d8d83;
+  --view-radius: 8px;
+  --view-button-radius: 6px;
+  --view-paper-radius: 5px;
+  --view-shadow: 0 9px 22px #050e19a0;
+  --view-selection: #3b6b66;
+  --view-backdrop: #060b13cf;
+  color-scheme: dark;
+}
+
+[data-view] body { background: var(--canvas); }
+[data-view] ::selection { color: var(--ink); background: var(--view-selection); }
+[data-view] :is(button, a, input, textarea, select, summary, [tabindex="-1"]):focus-visible {
+  outline-color: var(--view-focus);
+}
+[data-view] .skip { background: var(--view-surface); }
+[data-view] .top { background: var(--view-chrome); color: var(--view-chrome-ink); }
+[data-view] .top-tools, [data-view] .brand-mark { color: var(--view-chrome-muted); }
+[data-view] .brand-mark { border-color: var(--view-chrome-line); border-radius: var(--view-button-radius); }
+[data-view] .top-tools button { color: var(--view-chrome-ink); text-decoration-color: var(--view-chrome-line); }
+[data-view] .top-tools button:hover { text-decoration-color: currentColor; }
+[data-view] .top-tools button:focus-visible { outline-color: var(--view-chrome-ink); }
+[data-view] .case-header h1 { font-size: 3rem; letter-spacing: -.028em; }
+[data-view] .view-switcher { border-radius: var(--view-button-radius); }
+[data-view] .view-switcher button { border-radius: max(2px, calc(var(--view-button-radius) - 2px)); }
+[data-view] .view-switcher button[aria-pressed="true"] { border-color: var(--view-evidence-border); }
+[data-view] .export-summary dd { font-variant-numeric: tabular-nums; }
+[data-view] .segments {
+  border-color: var(--line);
+  border-radius: var(--view-button-radius);
+  background: var(--view-subtle);
+}
+[data-view] .segments button { color: var(--muted); border-radius: max(2px, calc(var(--view-button-radius) - 2px)); }
+[data-view] .segments button[aria-pressed="true"] {
+  color: var(--teal-dark);
+  background: var(--view-surface);
+  border-color: var(--line);
+}
+[data-view] .segments button:hover { color: var(--teal-dark); }
+[data-view] .progress {
+  border-color: var(--line);
+  border-radius: var(--view-radius);
+  background: var(--view-surface);
+}
+[data-view] .progress b { background: var(--view-subtle); }
+[data-view] .progress li[aria-current="step"] b, [data-view] .progress .done b { color: var(--view-on-accent); }
+[data-view] .workspace { background: var(--view-surface); border-radius: var(--view-radius); }
+[data-view] .source { background: var(--view-source); }
+[data-view] .source .pane-head { background: var(--view-subtle); }
+[data-view] .button {
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: var(--view-button-radius);
+  background: var(--view-surface);
+  transition-property: transform;
+}
+[data-view] .button.primary { color: var(--view-on-accent); border-color: var(--teal); background: var(--teal); }
+[data-view] .button:disabled { color: var(--muted); background: var(--view-subtle); border-color: var(--line); }
+@media (hover: hover) {
+  [data-view] .button:hover:not(:disabled) { background: var(--view-subtle); border-color: var(--muted); }
+  [data-view] .button.primary:hover:not(:disabled) {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+  }
+}
+[data-view] .paper { border-radius: var(--view-paper-radius); background: var(--view-paper); box-shadow: var(--view-shadow); }
+[data-view] .paper-header { border-color: var(--teal); }
+[data-view] .paper-header .paper-meta { color: var(--muted); }
+[data-view] .label-line { color: var(--ink); }
+[data-view] .line-no { color: var(--muted); }
+[data-view] .label-line[data-active="true"] {
+  color: var(--ink);
+  border-color: var(--view-evidence-border);
+  background: var(--view-evidence);
+  animation-name: themed-evidence;
+}
+@keyframes themed-evidence {
+  from { background-color: var(--view-paper); }
+  to { background-color: var(--view-evidence); }
+}
+[data-view] .evidence-note, [data-view] .activity summary { color: var(--teal-dark); }
+[data-view] .status-pill { color: var(--muted); background: var(--view-subtle); border-color: var(--line); }
+[data-view] .status-pill.warn { color: var(--amber); background: var(--amber-pale); border-color: var(--amber-line); }
+[data-view] .status-pill.signed, [data-view] .finding.is-resolved {
+  color: var(--teal-dark);
+  background: var(--teal-pale);
+  border-color: var(--view-evidence-border);
+}
+[data-view] .table th, [data-view] .table td { border-color: var(--line); }
+[data-view] .table tbody tr[data-mismatch="true"] :is(th, td) { border-color: var(--amber-line); }
+[data-view] .table .evidence { text-decoration-color: var(--view-evidence-border); }
+[data-view] .finding { border-radius: var(--view-button-radius); }
+[data-view] dialog {
+  background: var(--view-surface);
+  border-radius: var(--view-radius);
+  box-shadow: 0 26px 60px #00000069;
+}
+[data-view] dialog::backdrop { background: var(--view-backdrop); }
+[data-view] dialog :is(input, textarea) { border-color: var(--muted); background: var(--view-paper); }
+[data-view] dialog :is(input, textarea)::placeholder { color: var(--muted); }
+[data-view] dialog [aria-invalid="true"] { border-color: var(--error); }
+
+/* Review Desk keeps the two panes balanced and gives the source room to read. */
+[data-view="desk"] .workspace { grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); }
+[data-view="desk"] .comparison .pane-head { background: #f7fbf9; }
+[data-view="desk"] .walkthrough { background: #f9fdfb; }
+[data-view="desk"] .export { padding-block: 19px; }
+
+/* Field Ledger emphasizes alignment, dense things that scan, and a wide comparison. */
+[data-view="ledger"] main { padding-top: 25px; }
+[data-view="ledger"] .top-inner { min-height: 54px; }
+[data-view="ledger"] .case-header { margin-bottom: 17px; }
+[data-view="ledger"] .case-header h1 { font-size: 2.4rem; letter-spacing: -.018em; }
+[data-view="ledger"] .walkthrough { padding-block: 13px; }
+[data-view="ledger"] .walkthrough .progress { margin-bottom: 8px; }
+[data-view="ledger"] .guide-head { margin-bottom: 8px; }
+[data-view="ledger"] .workspace { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+[data-view="ledger"] .pane-head { min-height: 63px; background: var(--view-subtle); }
+[data-view="ledger"] .progress li { min-height: 44px; }
+[data-view="ledger"] .progress b { border-radius: 3px; }
+[data-view="ledger"] .comparison-content { padding-top: 13px; }
+[data-view="ledger"] .table { border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+[data-view="ledger"] .table :is(th, td) { border-right: 1px solid var(--line); }
+[data-view="ledger"] .table thead th { background: var(--view-subtle); }
+[data-view="ledger"] .table tbody tr:nth-child(even):not([data-mismatch="true"]) { background: #f2f6fb; }
+[data-view="ledger"] .table tbody tr[data-mismatch="true"] :is(th, td) { border-radius: 0; }
+[data-view="ledger"] .table .data { font-family: var(--mono); }
+[data-view="ledger"] .export-summary dd { font-family: var(--mono); }
+[data-view="ledger"] .paper-header { border-bottom-width: 1px; }
+[data-view="ledger"] .label-line { border-radius: 2px; }
+
+/* Case File reads as a document sequence, with a full-width evidence area. */
+[data-view="casefile"] .top { border-bottom: 1px solid var(--view-chrome-line); }
+[data-view="casefile"] .wrap { max-width: 1100px; }
+[data-view="casefile"] .brand-mark { color: var(--teal-dark); }
+[data-view="casefile"] .case-header h1,
+[data-view="casefile"] .paper-header h3,
+[data-view="casefile"] .guide-head h2,
+[data-view="casefile"] :is(.pane-head, .export, dialog) h2 {
+  font-family: var(--view-serif);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+[data-view="casefile"] .case-header h1 { font-size: 3.35rem; }
+[data-view="casefile"] .walkthrough { border-color: var(--view-chrome-line); }
+[data-view="casefile"] .guide-head h2 { font-size: 1.24rem; }
+[data-view="casefile"] .walkthrough .progress { background: var(--view-subtle); }
+[data-view="casefile"] .workspace { grid-template-columns: minmax(0, 1fr); align-items: start; }
+[data-view="casefile"] .source { border-right: 0; border-bottom: 1px solid var(--line); }
+[data-view="casefile"] .source .pane-head { background: transparent; }
+[data-view="casefile"] .comparison .pane-head { border-bottom-color: var(--view-chrome-line); }
+[data-view="casefile"] .document-wrap { padding-block: 18px; }
+[data-view="casefile"] .paper { max-width: 790px; }
+[data-view="casefile"] .paper-cover { min-height: 190px; }
+[data-view="casefile"] .source-back:not([hidden]) {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  margin: -7px 25px 8px;
+  font-size: .82rem;
+  font-weight: 650;
+}
+[data-view="casefile"] .evidence-note { max-width: 65ch; }
+[data-view="casefile"] .progress b { border-radius: 3px; }
+[data-view="casefile"] .export { padding-block: 22px; }
+
+/* Night keeps the source paper readable while darkening the work surface. */
+[data-view="night"] .top { border-bottom: 1px solid var(--line); }
+[data-view="night"] .case-header h1 { font-weight: 640; }
+[data-view="night"] .walkthrough { background: #1b2c38; }
+[data-view="night"] .walkthrough .progress { background: var(--view-source); }
+[data-view="night"] #guide-progress { color: var(--teal-dark); }
+[data-view="night"] .comparison .pane-head { background: #1c2e3c; }
+[data-view="night"] .paper-header { border-color: #7daea8; }
+[data-view="night"] .table thead th { background: var(--view-subtle); }
+[data-view="night"] .table thead th:first-child { border-top-left-radius: 4px; }
+[data-view="night"] .table thead th:last-child { border-top-right-radius: 4px; }
+[data-view="night"] .table tbody tr:nth-child(even):not([data-mismatch="true"]) { background: #20313e; }
+[data-view="night"] .progress b { border-radius: 5px; }
+[data-view="night"] .verify input { color-scheme: dark; }
+
+@media (min-width: 741px) {
+  [data-view="casefile"] .paper-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    align-items: stretch;
+    column-gap: 32px;
+    row-gap: 12px;
+    min-height: 0;
+  }
+  [data-view="casefile"] .paper-cover .paper-header { border-bottom: 0; padding-bottom: 0; }
+  [data-view="casefile"] .cover-message { border-left: 1px solid var(--line); padding: 10px 0 10px 24px; }
+  [data-view="casefile"] .paper-cover .paper-footer { grid-column: 1 / -1; }
+}
+@media (max-width: 980px) and (min-width: 741px) {
+  [data-view="ledger"] .workspace { grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); }
+  [data-view="ledger"] .table th, [data-view="ledger"] .table td { padding-inline: 5px; }
+}
+@media (max-width: 740px) {
+  html[data-view] .workspace { grid-template-columns: minmax(0, 1fr); }
+  [data-view] .case-header h1 { font-size: 2.35rem; }
+  [data-view="ledger"] .case-header h1 { font-size: 2.1rem; }
+  [data-view="casefile"] .case-header h1 { font-size: 2.75rem; }
+  [data-view="casefile"] .source-back:not([hidden]) { margin-inline: 17px; }
+}
+    /* FOUR_WORKSPACE_VIEWS_END */
   </style>
 </head>
 <body>
@@ -210,24 +594,38 @@
   <noscript><p class="noscript">Enable JavaScript for the local review workflow.</p></noscript>
   <main id="main" class="wrap" tabindex="-1">
     <header class="case-header">
-      <div>
+      <div class="case-intro">
         <h1>Label review</h1>
         <p class="record"><strong>Asterline 24</strong><span class="record-id">LR-017</span> · Fictional label</p>
+        <p class="demo-intro">Try the reviewer’s side of EPA’s pilot. Check one preloaded extraction against its source, then approve and export the corrected record.</p>
       </div>
-      <div class="role-selector">
-        <span class="role-label" id="role-label">Simulated reviewer role</span>
-        <div class="segments" role="group" aria-labelledby="role-label">
-          <button type="button" id="role-first" aria-pressed="true">Extraction review</button>
-          <button type="button" id="role-second" aria-pressed="false">Second review</button>
+      <div class="view-controls">
+        <span id="view-label">Choose a view</span>
+        <div class="view-switcher" role="group" aria-labelledby="view-label">
+          <button type="button" data-view-choice="desk" aria-pressed="true">Review desk</button>
+          <button type="button" data-view-choice="ledger" aria-pressed="false">Field ledger</button>
+          <button type="button" data-view-choice="casefile" aria-pressed="false">Case file</button>
+          <button type="button" data-view-choice="night" aria-pressed="false">Night view</button>
         </div>
       </div>
     </header>
 
-    <ol class="progress" aria-label="Review progress">
-      <li id="step-first" aria-current="step"><b aria-hidden="true">1</b><span>Resolve mismatch</span></li>
-      <li id="step-second"><b aria-hidden="true">2</b><span>Verify correction</span></li>
-      <li id="step-export"><b aria-hidden="true">3</b><span>Export record</span></li>
-    </ol>
+    <section class="walkthrough" aria-labelledby="guide-heading">
+      <div class="guide-head"><h2 id="guide-heading">Guided walkthrough</h2><p id="guide-progress">Step 1 of 4</p></div>
+      <ol class="progress" aria-label="Review progress">
+        <li id="step-source" aria-current="step"><b aria-hidden="true">1</b><span>Read source</span></li>
+        <li id="step-first"><b aria-hidden="true">2</b><span>Correct field</span></li>
+        <li id="step-second"><b aria-hidden="true">3</b><span>Second review</span></li>
+        <li id="step-export"><b aria-hidden="true">4</b><span>Export results</span></li>
+      </ol>
+      <div class="guide-next">
+        <div class="guide-copy" aria-live="polite" aria-atomic="true">
+          <h3 id="guide-title">Check the flagged field</h3>
+          <p id="guide-detail">The extraction says 8.0%. Start by finding the concentration on the original label.</p>
+        </div>
+        <button class="button primary" id="guide-action" type="button" aria-describedby="guide-detail">Find the source value</button>
+      </div>
+    </section>
 
     <div class="workspace">
       <section class="source" aria-labelledby="source-heading">
@@ -251,6 +649,7 @@
           </article>
         </div>
         <p class="evidence-note" id="evidence-note" hidden></p>
+        <button class="button source-next" id="source-next" type="button" hidden>Continue the review</button>
         <a class="source-back" id="source-back" href="#comparison-heading" hidden>Back to field comparison</a>
       </section>
 
@@ -262,9 +661,18 @@
           </div>
           <span class="status-pill warn" id="status">Discrepancy open</span>
         </header>
+        <div class="review-role-bar">
+          <div class="role-selector">
+            <span class="role-label" id="role-label">Simulated reviewer role</span>
+            <div class="segments" role="group" aria-labelledby="role-label">
+              <button type="button" id="role-first" aria-pressed="true">Extraction review</button>
+              <button type="button" id="role-second" aria-pressed="false">Second review</button>
+            </div>
+          </div>
+        </div>
         <div class="comparison-content">
           <table class="table" aria-label="Extracted label fields and synthetic reference values">
-            <thead><tr><th scope="col">Field</th><th scope="col">Extracted</th><th scope="col">Reference</th><th scope="col">Source</th></tr></thead>
+            <thead><tr><th scope="col">Field</th><th scope="col" id="value-column">Extracted</th><th scope="col">Reference</th><th scope="col">Source</th></tr></thead>
             <tbody id="comparisons"></tbody>
           </table>
           <div class="finding" id="finding">
@@ -299,6 +707,12 @@
         <button class="button" id="preview-report" type="button" disabled aria-describedby="export-note">Preview findings</button>
         <button class="button primary" id="download-json" type="button" disabled aria-describedby="export-note">Download JSON</button>
       </div>
+      <dl class="export-summary" id="approved-summary" hidden aria-label="Approved concentration summary">
+        <div><dt>Original extraction</dt><dd id="summary-original"></dd></div>
+        <div><dt>Approved value</dt><dd id="summary-approved"></dd></div>
+        <div><dt>Source evidence</dt><dd>Page 1, line 08</dd></div>
+      </dl>
+      <details class="json-preview" id="json-preview" hidden><summary>Preview reviewed JSON</summary><pre id="json-output" tabindex="0" aria-label="Reviewed JSON"></pre></details>
     </section>
     <p class="notice" id="notice" role="status"></p>
     <details class="activity"><summary>Review activity</summary><ol id="activity-list"></ol></details>
@@ -387,7 +801,26 @@
     const nodes = new Map();
     const lineNodes = new Map();
     const roleButtons = [byId('role-first'), byId('role-second')];
+    const viewButtons = Array.from(document.querySelectorAll('[data-view-choice]'));
+    const viewNames = new Set(viewButtons.map(button => button.dataset.viewChoice));
+    const guideSteps = ['step-source', 'step-first', 'step-second', 'step-export'].map(byId);
     const timeFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+    function setView(value, share = false) {
+      const view = viewNames.has(value) ? value : 'desk';
+      document.documentElement.dataset.view = view;
+      for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.viewChoice === view));
+      const color = getComputedStyle(document.documentElement).getPropertyValue('--navy').trim();
+      document.querySelector('meta[name="theme-color"]').content = color;
+      if (!share) return;
+      try {
+        const url = new URL(location.href);
+        url.searchParams.set('view', view);
+        history.replaceState(history.state, '', url);
+      } catch {
+        // Some browsers restrict URL changes for a local file. The view still switches.
+      }
+    }
 
     function persist() {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); }
@@ -400,6 +833,59 @@
     }
 
     function note(text) { byId('notice').textContent = text; }
+
+    function focusVerification() {
+      const checkbox = byId('verified');
+      checkbox.focus({ preventScroll: true });
+      checkbox.scrollIntoView({ block: 'nearest' });
+    }
+
+    function guideState() {
+      if (state.stage === 'approved') return [4, 'Inspect the outputs',
+        'Preview the Findings Report or inspect and download the reviewed JSON below. Both keep a record of the change and its source.',
+        'See the findings', () => byId('preview-report').click()];
+
+      if (state.stage === 'second') {
+        if (role === 'first') return [3, 'Pass the record to a second reviewer',
+          'The correction is saved. Switch to the simulated second reviewer to check the same source independently.',
+          'Switch to second reviewer', () => switchRole('second')];
+        if (!reviewSourceSeen) return [3, 'Check the source independently',
+          'Open line 08 as the second reviewer. Compare the cited value with the reviewed value before signing off.',
+          'Find the source again', () => openSource(concentration)];
+        if (!byId('verified').checked) return [3, 'Confirm what you checked',
+          'Use the checkbox to confirm that the corrected value matches the original label. You can also return the record with a reason.',
+          'Go to source check', focusVerification];
+        return [3, 'Approve the corrected record',
+          'The source check is complete. Approval unlocks the reviewed JSON and Findings Report.',
+          'Approve checked record', approveRecord];
+      }
+
+      if (role === 'second') return [1, 'Start in extraction review',
+        'The second reviewer receives the record after the first reviewer saves and sends a correction.',
+        'Switch to extraction reviewer', () => switchRole('first')];
+      if (state.stage !== 'returned' && state.correction) return [2, 'Send your correction',
+        'The corrected value, reason and source citation travel together to the second reviewer.',
+        'Send corrected record', sendToReview];
+      if (!correctionSourceSeen) return [1, state.stage === 'returned' ? 'Recheck the original label' : 'Check the flagged field',
+        state.stage === 'returned' ? 'A second reviewer returned this record. Reopen the cited line and consider their note.' : 'The extraction says 8.0%. Start by finding the concentration on the original label.',
+        'Find the source value', () => openSource(concentration)];
+      return [2, 'Save a source-based correction',
+        'Line 08 says 3.0%. Enter 3.0 in the correction form and explain that you verified it against line 08.',
+        'Open correction form', openCorrection];
+    }
+
+    function renderGuide() {
+      const [step, title, detail, action] = guideState();
+      for (const [index, item] of guideSteps.entries()) {
+        if (index === step - 1) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+        item.classList.toggle('done', index < step - 1);
+      }
+      for (const [id, copy] of [['guide-progress', `Step ${step} of 4`], ['guide-title', title], ['guide-detail', detail], ['guide-action', action]]) {
+        const node = byId(id);
+        if (node.textContent !== copy) node.textContent = copy;
+      }
+    }
 
     function buildContent() {
       for (const field of fields) {
@@ -436,8 +922,13 @@
       byId('open-source').setAttribute('aria-expanded', String(sourceOpen));
       byId('open-source').textContent = sourceOpen ? 'Close source' : 'Open source';
       byId('evidence-note').hidden = !sourceOpen || !evidence;
-      byId('source-back').hidden = !sourceOpen || !evidence;
-      if (evidence) byId('evidence-note').textContent = `Page 1, line ${evidence.line} · ${evidence.label}`;
+      const awaitingCorrection = role === 'first' && (state.stage === 'returned' || (state.stage === 'extraction' && !state.correction));
+      const awaitingVerification = role === 'second' && state.stage === 'second';
+      const showNext = sourceOpen && evidence === concentration && (awaitingCorrection || awaitingVerification);
+      byId('source-next').hidden = !showNext;
+      byId('source-next').textContent = awaitingVerification ? 'Continue to verification' : 'Continue to correction';
+      byId('source-back').hidden = !sourceOpen || !evidence || showNext;
+      if (evidence) byId('evidence-note').textContent = `Page 1, line ${evidence.line} · ${evidence.label}: ${displayValue(evidence, sourceValues[evidence.key])}`;
       for (const [line, node] of lineNodes) node.dataset.active = String(Boolean(evidence && evidence.line === line));
     }
 
@@ -452,6 +943,7 @@
         if (role === 'second') reviewSourceSeen = true;
       }
       renderSource();
+      renderGuide();
       const target = field ? lineNodes.get(field.line) : byId('source-heading');
       target.focus({ preventScroll: true });
       target.scrollIntoView({ block: 'nearest' });
@@ -471,18 +963,11 @@
       const mismatch = value !== concentration.reference;
       const editable = stage === 'extraction' || stage === 'returned';
       const approved = stage === 'approved';
-      const activeStep = approved ? 2 : (stage === 'second' ? 1 : 0);
-      const stepIds = ['step-first', 'step-second', 'step-export'];
-      for (let index = 0; index < stepIds.length; index++) {
-        const step = byId(stepIds[index]);
-        if (index === activeStep) step.setAttribute('aria-current', 'step');
-        else step.removeAttribute('aria-current');
-        step.classList.toggle('done', index < activeStep);
-      }
       roleButtons[0].setAttribute('aria-pressed', String(role === 'first'));
       roleButtons[1].setAttribute('aria-pressed', String(role === 'second'));
 
       const row = nodes.get(concentration.key);
+      byId('value-column').textContent = correction ? 'Reviewed' : 'Extracted';
       row.extracted.textContent = displayValue(concentration, value);
       row.row.dataset.mismatch = String(mismatch);
       const status = byId('status');
@@ -506,6 +991,12 @@
       byId('preview-report').disabled = !approved;
       byId('download-json').disabled = !approved;
       byId('export-note').textContent = approved ? 'The approved record includes field evidence and the review history.' : 'The export and findings report unlock after second review.';
+      byId('approved-summary').hidden = !approved;
+      byId('json-preview').hidden = !approved;
+      if (!approved) byId('json-preview').open = false;
+      byId('json-output').textContent = approved ? JSON.stringify(reviewedData(), null, 2) : '';
+      byId('summary-original').textContent = displayValue(concentration, concentration.extracted);
+      byId('summary-approved').textContent = displayValue(concentration, value);
 
       const activity = byId('activity-list');
       activity.replaceChildren();
@@ -518,6 +1009,7 @@
         activity.append(row);
       }
       renderSource();
+      renderGuide();
     }
 
     function fieldError(field, errorId, message) {
@@ -540,7 +1032,7 @@
       reason.value = '';
       fieldError(input, 'value-error', '');
       fieldError(reason, 'reason-error', '');
-      byId('correction-context').textContent = `Current extraction ${displayValue(concentration, state.value)} · Source page 1, line 08`;
+      byId('correction-context').textContent = `Current value ${displayValue(concentration, state.value)}. Page 1, line 08 shows ${displayValue(concentration, sourceValues[concentration.key])}.`;
       byId('correction-dialog').showModal();
     }
 
@@ -676,6 +1168,12 @@
       event.preventDefault();
       byId('comparison-heading').focus();
     });
+    byId('source-next').addEventListener('click', () => {
+      if (role === 'second') focusVerification();
+      else openCorrection();
+    });
+    for (const button of viewButtons) button.addEventListener('click', () => setView(button.dataset.viewChoice, true));
+    byId('guide-action').addEventListener('click', () => guideState()[4]());
     byId('role-first').addEventListener('click', () => switchRole('first'));
     byId('role-second').addEventListener('click', () => switchRole('second'));
     byId('open-second').addEventListener('click', () => switchRole('second', true));
@@ -683,7 +1181,10 @@
     byId('correction-form').addEventListener('submit', saveCorrection);
     byId('send').addEventListener('click', sendToReview);
     byId('approve').addEventListener('click', approveRecord);
-    byId('verified').addEventListener('change', () => { byId('review-error').hidden = true; });
+    byId('verified').addEventListener('change', () => {
+      byId('review-error').hidden = true;
+      renderGuide();
+    });
     byId('return').addEventListener('click', () => {
       byId('return-note').value = '';
       byId('return-note').removeAttribute('aria-invalid');
@@ -715,6 +1216,7 @@
     });
 
     buildContent();
+    setView(new URL(location.href).searchParams.get('view'));
     render();
   </script>
 </body>
