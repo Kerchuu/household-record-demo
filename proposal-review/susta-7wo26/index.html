@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Eligibility Workspace | SUSTA RFP 7WO26 Demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f6ef;
+      --panel: #fffefa;
+      --ink: #172b23;
+      --muted: #53665e;
+      --line: #dce3d9;
+      --rail: #142f25;
+      --rail-muted: #b4c7bc;
+      --green: #26563b;
+      --chartreuse: #dbe9a9;
+      --soft-green: #e9f0e1;
+      --amber-text: #744116;
+      --amber-bg: #fcf1d9;
+      --focus: #28784c;
+      --radius: 13px;
+      --ease-out: cubic-bezier(.23, 1, .32, 1);
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    h1, h2, h3, p, ul, ol, dl { margin: 0; }
+    [hidden] { display: none !important; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip:focus { position: fixed; z-index: 5; top: 12px; left: 12px; padding: 10px 14px; border-radius: 6px; background: white; }
+
+    .frame { min-height: 100vh; display: grid; grid-template-columns: 222px minmax(0, 1fr); }
+    .rail { position: sticky; top: 0; align-self: start; min-height: 100vh; display: flex; flex-direction: column; background: var(--rail); color: #f4f6eb; padding: 26px 17px 18px; }
+    .rail :focus-visible { outline-color: var(--chartreuse); }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 1px 8px; }
+    .brand strong { display: block; font-size: 18px; line-height: 1.15; letter-spacing: .1em; }
+    .brand small { display: block; color: var(--rail-muted); margin-top: 4px; font-size: 12px; }
+    .mark { flex: 0 0 35px; width: 35px; height: 35px; border: 1px solid #729485; border-radius: 9px; display: grid; place-items: center; }
+    .mark::before { content: ""; width: 15px; height: 18px; border-radius: 90% 0 90% 0; background: var(--chartreuse); transform: rotate(20deg); }
+    .rail-label { margin: 49px 9px 11px; color: var(--rail-muted); font-size: 12px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .rail nav { display: grid; gap: 4px; }
+    .nav-item { position: relative; width: 100%; min-height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 11px; border: 1px solid transparent; border-radius: 8px; color: #e9f1ec; background: transparent; font-weight: 600; text-align: left; transition: background-color 140ms ease; }
+    .nav-item:hover { background: #224538; }
+    .nav-item[aria-current] { border-color: #41624e; background: #2a4938; color: #f2f6d0; }
+    .nav-item[aria-current]::after { content: ""; width: 5px; height: 5px; margin-left: auto; border-radius: 50%; background: var(--chartreuse); }
+    .nav-icon { position: relative; display: inline-block; flex: 0 0 15px; width: 15px; height: 15px; color: currentColor; }
+    .nav-icon.website { border: 1.5px solid; border-radius: 3px; }
+    .nav-icon.website::after { content: ""; position: absolute; left: -1px; right: -1px; top: 4px; border-top: 1.5px solid; }
+    .nav-icon.exporters { border: 1.5px solid; border-radius: 3px; }
+    .nav-icon.exporters::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 5px; border-top: 1.5px solid; border-bottom: 1.5px solid; }
+    .nav-icon.report { border: 1.5px solid; border-radius: 2px; }
+    .nav-icon.report::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 3px; height: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-right: 3px solid; }
+    .profile { display: flex; align-items: center; gap: 10px; border-top: 1px solid #426051; padding: 17px 7px 2px; margin-top: auto; }
+    .profile .avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; background: #324f3e; color: #e9f2b9; font-size: 12px; font-weight: 700; }
+    .profile strong, .profile small { display: block; }
+    .profile strong { font-size: 13px; }
+    .profile small { color: var(--rail-muted); font-size: 12px; }
+
+    .shell { min-width: 0; }
+    .topbar { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px clamp(20px, 3vw, 46px); background: var(--panel); border-bottom: 1px solid var(--line); }
+    .top-left, .top-right { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+    .procurement { font-size: 13px; font-weight: 720; letter-spacing: .065em; }
+    .system-mode { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dee7d9; border-radius: 40px; padding: 2px 10px; background: #eff4e9; color: #315641; font-size: 12px; font-weight: 650; }
+    .system-mode::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #416948; }
+    .demo-hint { color: var(--muted); text-align: right; font-size: 13px; }
+    .text-button { min-height: 40px; padding: 6px 9px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--green); font-size: 13px; font-weight: 650; white-space: nowrap; }
+    .text-button:hover { background: var(--soft-green); }
+
+    .content { width: min(100%, 1340px); margin: auto; padding: 27px clamp(20px, 3vw, 46px) 36px; }
+    .view-title { font: 400 clamp(39px, 4.25vw, 62px)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.052em; margin: 4px 0 10px; }
+    .lede { font-size: 16px; color: var(--muted); max-width: 61ch; }
+    .page-intro { margin-bottom: 22px; }
+    .year-banner { isolation: isolate; overflow: hidden; position: relative; display: flex; justify-content: space-between; align-items: center; gap: 26px; min-height: 136px; padding: 23px 28px; margin-bottom: 23px; border-radius: var(--radius); background: #28513d; color: #f8f8ec; animation: arrive 260ms var(--ease-out) both; }
+    .year-banner::after { content: ""; pointer-events: none; position: absolute; z-index: -1; right: -140px; top: -135px; width: 695px; height: 315px; transform: rotate(-12deg); background: repeating-radial-gradient(ellipse at 45% 100%, transparent 0 14px, #ffffff1f 15px 16px, transparent 17px 25px); }
+    .year-lead { flex: 0 1 430px; }
+    .overline { color: #edf4c5; font-size: 12px; font-weight: 720; letter-spacing: .105em; text-transform: uppercase; }
+    .year-lead h2 { font: 400 clamp(28px, 3.2vw, 38px)/1.13 Georgia, "Times New Roman", serif; letter-spacing: -.025em; margin: 5px 0 4px; }
+    .year-lead p:last-child { color: #ecf2e9; font-size: 14px; }
+    .year-path { flex: 0 0 auto; display: grid; grid-template-columns: auto 20px auto; align-items: center; gap: 8px; }
+    .year-stop { display: grid; min-width: 116px; gap: 1px; padding: 9px 13px; border: 1px solid #749487; border-radius: 8px; background: #244a38; }
+    .year-stop strong { font: 400 28px/1 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    .year-stop small { font-size: 12px; }
+    .year-stop.current { color: #1d3f2d; background: var(--chartreuse); border-color: var(--chartreuse); }
+    .rail-arrow { text-align: center; color: #f0f2c9; }
+    @keyframes arrive { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .demo-grid { display: grid; grid-template-columns: minmax(235px, 29fr) minmax(0, 71fr); gap: 17px; align-items: start; }
+    .panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .panel-heading { padding: 17px 18px 0; }
+    .panel-heading h2 { font-size: 18px; line-height: 1.25; letter-spacing: -.019em; }
+    .directory { overflow: hidden; }
+    .directory .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+    .count { flex: 0 0 auto; color: var(--muted); font-size: 12px; }
+    .search { position: relative; margin: 13px 17px 10px; }
+    .search::before { content: ""; position: absolute; top: 13px; left: 13px; width: 12px; height: 12px; border: 1.5px solid #647a6c; border-radius: 50%; pointer-events: none; }
+    .search::after { content: ""; position: absolute; top: 25px; left: 22px; width: 6px; height: 1.5px; background: #647a6c; transform: rotate(45deg); pointer-events: none; }
+    .search input, .field input, .field select, .field textarea { width: 100%; min-height: 44px; border: 1px solid #a9b7ad; border-radius: 8px; background: #fffefb; color: var(--ink); padding: 8px 11px; }
+    .search input { padding-left: 34px; font-size: 14px; }
+    .search input::placeholder { color: #576d62; }
+    .exporter-list { list-style: none; padding: 0 6px 6px; }
+    .exporter-list li + li { border-top: 1px solid #e9ece4; }
+    .exporter-row { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 63px; padding: 8px 11px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ink); text-align: left; transition: background-color 140ms ease; }
+    .exporter-row:hover { background: #f1f5ed; }
+    .exporter-row:focus-visible { outline-offset: -2px; }
+    .exporter-row[aria-pressed="true"] { background: #e9f0e4; border-color: #d9e7d4; }
+    .initials { width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center; background: #eef0e8; color: #3b5548; font-size: 12px; font-weight: 750; }
+    .exporter-row[aria-pressed="true"] .initials { background: #d3e2c9; color: #2b4c38; }
+    .exporter-row strong, .exporter-row small { display: block; }
+    .exporter-row strong { font-size: 14px; line-height: 1.26; }
+    .exporter-row small { margin-top: 3px; font-size: 12px; line-height: 1.25; color: var(--muted); }
+    .exporter-row .chevron { color: var(--muted); font-size: 19px; transition: transform 140ms var(--ease-out); }
+    .exporter-row:hover .chevron { transform: translateX(2px); }
+    .directory-empty { padding: 10px 18px 21px; font-size: 14px; color: var(--muted); }
+    .directory-empty strong { display: block; margin-bottom: 4px; color: var(--ink); }
+
+    .record { min-height: 290px; }
+    .record-header { padding: 16px 18px 0; }
+    .record-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .record-title { letter-spacing: -.03em; font-size: clamp(21px, 2.35vw, 29px); line-height: 1.2; }
+    .record-meta { color: var(--muted); margin-top: 4px; font-size: 13px; }
+    .record-id { flex: 0 0 auto; align-self: start; color: #41624f; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; font-size: 12px; letter-spacing: .035em; font-variant-numeric: tabular-nums; }
+    .tabs { display: flex; gap: 19px; margin: 12px -18px 0; padding: 0 18px; border-bottom: 1px solid var(--line); }
+    .tab { min-height: 43px; border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 1px 2px 0; color: var(--muted); font-size: 14px; font-weight: 650; }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
+    .record-content { padding: 15px 18px 18px; }
+    .year-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .year-card { min-width: 0; min-height: 127px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 13px 14px; border: 1px solid var(--line); border-radius: 9px; background: #f8f8f2; }
+    .year-card.is-current { border-color: #cadcc8; background: #f4f8ef; }
+    .year-card-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+    .year-card h3 { color: #324f42; font-size: 14px; }
+    .year-card p { color: var(--muted); font-size: 13px; }
+    .year-state { display: inline-flex; align-items: center; gap: 5px; color: #52695d; font-size: 11px; white-space: nowrap; }
+    .lock { position: relative; display: inline-block; width: 9px; height: 7px; margin-top: 3px; border: 1px solid; border-radius: 2px; }
+    .lock::before { content: ""; position: absolute; width: 5px; height: 5px; left: 1px; top: -5px; border: 1px solid; border-bottom: 0; border-radius: 3px 3px 0 0; }
+    .status { display: inline-flex; align-items: center; gap: 6px; align-self: start; width: fit-content; padding: 3px 8px; border-radius: 30px; font-size: 12px; font-weight: 725; white-space: nowrap; color: #395243; background: #e7ebe6; }
+    .status::before { content: ""; display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .status[data-status="Eligible"], .status[data-status="Resolved"] { color: #2b593a; background: #e0efdd; }
+    .status[data-status="Pending"], .status[data-status="Open"] { color: var(--amber-text); background: #faeacd; }
+    .status[data-status="Ineligible"] { color: #813333; background: #f3e3e0; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 1px solid transparent; border-radius: 8px; padding: 7px 12px; background: var(--green); color: #fffefa; font-size: 14px; font-weight: 680; line-height: 1.24; transition: background-color 140ms ease, transform 120ms var(--ease-out); }
+    .button:hover { background: #1d442e; }
+    .button:active { transform: scale(.98); }
+    .button.secondary { background: var(--panel); color: var(--green); border-color: #a5b9a7; }
+    .button.secondary:hover { background: var(--soft-green); }
+    .button:disabled { color: #4f6254; background: #e6ede2; border-color: #c8d4c4; }
+    .record .edit-button { min-height: 40px; justify-self: start; align-self: start; margin-top: 0; }
+    .exception { display: flex; gap: 11px; align-items: center; margin-top: 12px; padding: 10px 11px; border: 1px solid #edddb9; border-radius: 8px; background: var(--amber-bg); }
+    .exception.is-resolved { border-color: #d5e4cb; background: #f0f6ea; }
+    .exception-icon { flex: 0 0 22px; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid #c28b52; border-radius: 50%; color: var(--amber-text); font-size: 13px; font-weight: 750; }
+    .is-resolved .exception-icon { color: var(--green); border-color: #94b28f; }
+    .exception-content { flex: 1; }
+    .exception strong { display: block; font-size: 14px; }
+    .exception p { color: #665031; font-size: 13px; line-height: 1.35; }
+    .exception.is-resolved p { color: var(--muted); }
+    .exception .button { flex: 0 0 auto; border-color: #c9a978; color: #6d3e16; min-height: 39px; }
+    .exception .button:hover { background: #fcf8ef; }
+    .record-empty { padding: 26px 19px; }
+    .record-empty p { margin-top: 5px; color: var(--muted); }
+
+    .timeline-date-note { margin: 0 0 11px; color: var(--muted); font-size: 13px; }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { position: relative; display: grid; grid-template-columns: 13px minmax(0, 1fr); gap: 10px; padding: 11px 0; }
+    .timeline li + li { border-top: 1px solid var(--line); }
+    .timeline li::before { content: ""; background: #d6e8d1; border: 1px solid #689672; width: 10px; height: 10px; border-radius: 50%; margin: 5px 0 0 1px; }
+    .event-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 3px 13px; }
+    .event-heading strong { font-size: 14px; }
+    .event-heading time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .timeline p { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .timeline .event-note { color: var(--ink); margin-top: 4px; }
+
+    .report-panel { overflow: hidden; }
+    .report-controls { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding: 18px; border-bottom: 1px solid var(--line); }
+    .report-controls .field { width: 176px; }
+    .report-topline { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 15px 18px; }
+    .report-topline h2 { font-size: 17px; }
+    .report-topline p { color: var(--muted); font-size: 13px; }
+    .report-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .report-table th, .report-table td { padding: 12px 18px; border-top: 1px solid var(--line); }
+    .report-table thead th { color: #41574c; background: #f0f4ed; font-size: 12px; font-weight: 700; }
+    .report-table tbody th { font-weight: 675; }
+    .report-table tbody th small, .report-table td small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .report-table tbody tr:hover { background: #fafbf7; }
+    .report-summary { padding: 13px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .public-hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(170px, 1fr); gap: 32px; min-height: 226px; margin-bottom: 16px; padding: 28px; align-items: center; border-radius: var(--radius); background: #28513d; color: #f8f8ec; }
+    .public-hero h2 { margin: 6px 0 10px; font: 400 clamp(29px, 4vw, 48px)/1.04 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    .public-hero p:last-child { color: #ecf2e9; max-width: 45ch; }
+    .public-benefit { display: grid; justify-items: start; gap: 6px; padding: 11px 0 11px clamp(22px, 4vw, 52px); border-left: 1px solid #779786; }
+    .public-benefit strong { color: var(--chartreuse); font: 400 clamp(70px, 9vw, 122px)/.75 Georgia, "Times New Roman", serif; letter-spacing: -.085em; }
+    .public-benefit span { margin-top: 10px; font-size: 14px; color: #f3f6e9; }
+    .public-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .public-panel { padding: 18px 20px 20px; }
+    .public-panel h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.022em; }
+    .public-steps { margin-top: 10px; padding-left: 22px; }
+    .public-steps li { padding: 5px 0 0 5px; }
+    .public-steps li + li { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 10px; }
+    .public-steps li::marker { color: var(--green); font-weight: 700; }
+    .public-steps p, .public-panel > p { margin-top: 3px; color: var(--muted); font-size: 14px; }
+    .public-panel > .button { margin-top: 15px; }
+    .handoff-preview { margin-top: 15px; padding: 12px; border: 1px solid #d4e3cc; border-radius: 8px; background: #f0f6ea; }
+    .handoff-preview h3 { font-size: 16px; }
+    .handoff-preview p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+    .handoff-preview .button { margin-top: 11px; }
+    .footer { margin: 19px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer p { font-size: 13px; }
+    .storage-warning { border: 1px solid #edddb9; padding: 8px 12px; border-radius: 8px; background: var(--amber-bg); color: var(--amber-text); margin-bottom: 12px; font-size: 14px; }
+
+    .dialog { max-width: min(500px, calc(100vw - 28px)); width: 100%; max-height: calc(100dvh - 28px); overflow: auto; padding: 0; border: 1px solid #c4d2c6; border-radius: 15px; background: var(--panel); color: var(--ink); box-shadow: 0 22px 70px #112b243f; }
+    .dialog[open] { animation: arrive 180ms var(--ease-out) both; }
+    .dialog::backdrop { background: #122d22a3; }
+    .dialog-inner { padding: 22px; }
+    .dialog h2 { font-size: 23px; letter-spacing: -.025em; }
+    .dialog-context { margin: 2px 0 16px; color: var(--muted); font-size: 14px; }
+    .dialog-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .field { display: grid; gap: 4px; }
+    .field + .field { margin-top: 12px; }
+    .field label { font-size: 14px; font-weight: 650; }
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field-help { color: var(--muted); font-size: 13px; }
+    .field-error { margin: 9px 0 0; color: #812f2a; font-size: 14px; font-weight: 650; }
+    .evidence { display: grid; gap: 3px; margin-bottom: 13px; padding: 11px 12px; border-radius: 8px; border: 1px solid var(--line); background: #f3f6ef; }
+    .evidence strong { font-size: 14px; }
+    .evidence p { color: var(--muted); font-size: 13px; }
+    .check-evidence { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: 10px; font-size: 14px; font-weight: 600; }
+    .check-evidence input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); }
+    .toast { pointer-events: none; position: fixed; z-index: 3; right: 22px; bottom: 22px; max-width: min(440px, calc(100% - 44px)); border-radius: 8px; color: #f5f8ef; background: var(--rail); font-size: 14px; }
+    .toast:not(:empty) { padding: 10px 14px; box-shadow: 0 8px 25px #102c2440; animation: arrive 170ms var(--ease-out) both; }
+
+    @media (max-width: 1080px) {
+      .frame { grid-template-columns: 181px minmax(0, 1fr); }
+      .rail { padding-inline: 11px; }
+      .demo-grid { grid-template-columns: minmax(205px, 32fr) minmax(0, 68fr); gap: 12px; }
+      .year-banner { padding-inline: 20px; }
+      .record-content, .record-header { padding-inline: 13px; }
+      .tabs { padding-inline: 13px; margin-inline: -13px; }
+      .nav-item { gap: 9px; }
+    }
+    @media (max-width: 820px) {
+      .frame { display: block; }
+      .rail { position: static; min-height: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 9px 16px; }
+      .brand { padding: 0; }
+      .rail-label { display: none; }
+      .rail nav { display: flex; justify-content: center; gap: 5px; }
+      .nav-item { width: auto; white-space: nowrap; }
+      .nav-item[aria-current]::after { display: none; }
+      .profile { padding: 0; border: 0; margin-top: 0; }
+      .profile .avatar { display: none; }
+      .topbar { min-height: 54px; }
+    }
+    @media (max-width: 700px) {
+      .rail { grid-template-columns: 1fr auto; gap: 9px; padding: 10px 16px 8px; }
+      .rail nav { grid-row: 2; grid-column: 1 / -1; justify-content: start; width: 100%; }
+      .nav-item { padding-inline: 8px; min-height: 44px; font-size: 14px; }
+      .profile { grid-row: 1; grid-column: 2; }
+    }
+    @media (max-width: 621px) {
+      .brand { gap: 8px; }
+      .brand strong { font-size: 15px; }
+      .brand small, .profile small { font-size: 11px; }
+      .mark { width: 30px; height: 30px; flex-basis: 30px; }
+      .topbar { padding-inline: 16px; gap: 5px; }
+      .top-left { gap: 6px; }
+      .system-mode { padding-inline: 7px; }
+      .demo-hint { display: none; }
+      .content { padding: 20px 14px 25px; }
+      .page-intro { margin-bottom: 16px; }
+      .view-title { font-size: clamp(32px, 9.4vw, 49px); margin: 3px 0 7px; }
+      .lede { font-size: 15px; }
+      .year-banner { align-items: start; flex-direction: column; gap: 12px; padding: 16px 14px; margin-bottom: 14px; }
+      .year-lead { flex: initial; }
+      .year-path { width: 100%; grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); }
+      .year-stop { min-width: 0; padding: 7px 10px; }
+      .year-stop strong { font-size: 22px; }
+      .demo-grid { grid-template-columns: minmax(0, 1fr); }
+      .exporter-row { min-height: 51px; }
+      .year-card { padding: 10px; }
+      .record .edit-button { min-height: 44px; }
+      .exception .button { min-height: 44px; }
+      .report-controls, .report-topline { padding-inline: 12px; }
+      .report-controls .field { width: min(45%, 135px); }
+      .report-table th, .report-table td { padding: 8px; }
+      .report-table tbody th, .report-table td { font-size: 13px; }
+      .report-table th:last-child, .report-table td:last-child { display: none; }
+      .report-summary { padding-inline: 12px; }
+      .public-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; padding: 19px 15px; }
+      .public-benefit { display: flex; align-items: end; gap: 13px; padding: 16px 0 2px; border-left: 0; border-top: 1px solid #779786; }
+      .public-benefit strong { font-size: 59px; }
+      .public-benefit span { margin-top: 0; }
+      .public-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .public-panel { padding: 15px 14px; }
+    }
+    @media (max-width: 485px) {
+      .rail nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .nav-item { width: 100%; justify-content: center; padding-inline: 3px; font-size: 13px; }
+      .nav-icon { display: none; }
+    }
+    @media (max-width: 360px) {
+      .top-left { display: grid; gap: 2px; }
+      .year-card-top { align-items: start; flex-direction: column; }
+      .exception { display: grid; grid-template-columns: 22px minmax(0, 1fr); }
+      .exception .button { grid-column: 2; justify-self: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#workspace" class="skip">Skip to workspace</a>
+  <div class="frame">
+    <aside class="rail" aria-label="Eligibility workspace">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div><strong>SUSTA</strong><small>Eligibility workspace</small></div>
+      </div>
+      <p class="rail-label">Demo views</p>
+      <nav aria-label="Workspace">
+        <button id="nav-website" type="button" class="nav-item"><i class="nav-icon website" aria-hidden="true"></i>Public website</button>
+        <button id="nav-exporters" type="button" class="nav-item" aria-current="page"><i class="nav-icon exporters" aria-hidden="true"></i>Exporters</button>
+        <button id="nav-report" type="button" class="nav-item"><i class="nav-icon report" aria-hidden="true"></i>Annual report</button>
+      </nav>
+      <div id="profile" class="profile">
+        <span class="avatar" aria-hidden="true">MR</span>
+        <div><strong>Morgan Reed</strong><small>Simulated staff account</small></div>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="top-left"><span class="procurement">RFP 7WO26</span><span class="system-mode">Synthetic data</span></div>
+        <div class="top-right"><span class="demo-hint">Demo</span><button id="reset-demo" type="button" class="text-button">Reset demo</button></div>
+      </header>
+
+      <main id="workspace" class="content" tabindex="-1">
+        <div id="storage-warning" class="storage-warning" role="status" hidden></div>
+        <noscript><p class="storage-warning">Enable JavaScript in your browser to run the eligibility demo.</p></noscript>
+
+        <div id="website-view" hidden>
+          <header class="page-intro">
+            <h1 id="website-title" class="view-title" tabindex="-1">Public website preview</h1>
+            <p class="lede">See how an exporter could find program information and continue to MySUSTA.</p>
+          </header>
+          <section class="public-hero" aria-labelledby="public-costshare-title">
+            <div>
+              <p class="overline">2027 program year</p>
+              <h2 id="public-costshare-title">50% CostShare</h2>
+              <p>SUSTA’s CostShare program reimburses half of eligible marketing expenses for promoting products in foreign markets.</p>
+            </div>
+            <div class="public-benefit" aria-hidden="true"><strong>50%</strong><span>of eligible marketing expenses</span></div>
+          </section>
+          <div class="public-grid">
+            <section class="panel public-panel" aria-labelledby="public-steps-title">
+              <h2 id="public-steps-title">How to apply</h2>
+              <ol class="public-steps">
+                <li><strong>Use your MySUSTA account</strong><p>Create an account or sign in, then indicate interest in CostShare.</p></li>
+                <li><strong>Wait for SUSTA’s review</strong><p>SUSTA reviews whether your company can proceed to the application.</p></li>
+                <li><strong>Complete the annual application</strong><p>If invited to apply, enter your marketing plans and follow the instructions for supporting documents.</p></li>
+              </ol>
+            </section>
+            <section class="panel public-panel" aria-labelledby="public-handoff-title">
+              <h2 id="public-handoff-title">MySUSTA handoff</h2>
+              <p>The public page would send exporters to MySUSTA to sign in. This preview uses a simulated handoff and collects no account information.</p>
+              <button id="preview-handoff" class="button" type="button" aria-controls="handoff-preview" aria-expanded="false">Preview MySUSTA handoff</button>
+              <div id="handoff-preview" class="handoff-preview" hidden>
+                <h3 id="handoff-result" tabindex="-1">MySUSTA sign-in would open here</h3>
+                <p>To continue the buyer demo, switch to the staff portal and open its fictional 2027 exporter review.</p>
+                <button id="open-staff-review" class="button secondary" type="button">Open sample staff review</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="exporters-view">
+          <header class="page-intro">
+            <h1 id="exporters-title" class="view-title" tabindex="-1">Exporter eligibility</h1>
+            <p class="lede">Find Juniper Ridge Foods in the simulated CRM. Verify its registration, update 2027 eligibility, check Activity, and export the annual report.</p>
+          </header>
+          <section class="year-banner" aria-labelledby="program-title" data-enter>
+            <div class="year-lead">
+              <p class="overline">50% CostShare</p>
+              <h2 id="program-title">2027 eligibility review</h2>
+              <p>Closed years stay available for reporting.</p>
+            </div>
+            <div class="year-path" aria-label="Program year sequence">
+              <div class="year-stop"><strong>2026</strong><small>Closed</small></div>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+              <div class="year-stop current"><strong>2027</strong><small>Active</small></div>
+            </div>
+          </section>
+          <div class="demo-grid">
+            <section class="panel directory" aria-labelledby="directory-title">
+              <header class="panel-heading">
+                <h2 id="directory-title">Exporter directory</h2>
+                <span id="exporter-count" class="count" aria-live="polite"></span>
+              </header>
+              <div class="search">
+                <label for="exporter-search" class="sr-only">Search exporters</label>
+                <input id="exporter-search" type="search" autocomplete="off" placeholder="Search name or ID">
+              </div>
+              <ul id="exporter-list" class="exporter-list"></ul>
+            </section>
+            <section id="record" class="panel record" aria-labelledby="record-title"></section>
+          </div>
+        </div>
+
+        <div id="report-view" hidden>
+          <header class="page-intro">
+            <h1 id="report-title" class="view-title" tabindex="-1">Annual eligibility report</h1>
+            <p class="lede">Preview and download each exporter’s 50% CostShare eligibility record for the selected program year.</p>
+          </header>
+          <section class="panel report-panel" aria-labelledby="report-preview-title">
+            <div class="report-controls">
+              <div class="field">
+                <label for="report-year">Program year</label>
+                <select id="report-year"><option value="2027">2027</option><option value="2026">2026</option></select>
+              </div>
+              <button id="download-report" type="button" class="button"><span aria-hidden="true">↓</span> Download CSV</button>
+            </div>
+            <div class="report-topline"><h2 id="report-preview-title">Report preview</h2><p id="report-total" aria-live="polite"></p></div>
+            <table class="report-table" aria-label="Annual eligibility report preview">
+              <thead><tr><th scope="col">Exporter</th><th scope="col">Eligibility</th><th scope="col">Exception</th><th scope="col">Decision recorded</th></tr></thead>
+              <tbody id="report-rows"></tbody>
+            </table>
+            <p class="report-summary">The CSV includes the decision date in UTC, staff name, decision reason, and any exception resolution.</p>
+          </section>
+        </div>
+
+        <footer class="footer"><p>Procurement demo by Lacchi Software. All records are fictional. Website, CRM, and staff identity integrations are simulated.</p></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="edit-dialog" class="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-context">
+    <form id="dialog-form" class="dialog-inner" novalidate>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-context" class="dialog-context"></p>
+      <div id="dialog-fields"></div>
+      <p id="form-error" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" type="button" class="button secondary">Cancel</button>
+        <button id="dialog-confirm" type="submit" class="button"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    "use strict";
+
+    const CURRENT_YEAR = 2027;
+    const CLOSED_YEAR = 2026;
+    const PROGRAM = "50% CostShare";
+    const STORAGE_KEY = "lacchi.susta.7wo26.eligibility.v1";
+    const STAFF_ACTOR = "Morgan Reed";
+    const STATUSES = ["Pending", "Eligible", "Ineligible"];
+    const VIEWS = ["website", "exporters", "report"];
+    const EXPORTERS = [
+      { id: "EXP-1042", name: "Juniper Ridge Foods", initials: "JR", location: "Georgia", product: "Specialty foods" },
+      { id: "EXP-1057", name: "Bayfield Orchard Co.", initials: "BO", location: "North Carolina", product: "Fruit products" },
+      { id: "EXP-1083", name: "Cypress Loop Milling", initials: "CL", location: "Louisiana", product: "Grain products" },
+      { id: "EXP-1126", name: "Morrow Creek Preserves", initials: "MC", location: "Virginia", product: "Jams and preserves" }
+    ];
+    const CASE_EXPORTER_ID = EXPORTERS[0].id;
+    const decision = (status, actor, at, reason) => ({ status, actor, at, reason });
+    function seedState() {
+      return {
+        version: 1,
+        decisions: {
+          [CLOSED_YEAR]: {
+            "EXP-1042": decision("Eligible", "Avery Chen", "2026-02-11T15:14:00.000Z", "2026 registration and participation review completed."),
+            "EXP-1057": decision("Eligible", "Avery Chen", "2026-02-12T15:20:00.000Z", "2026 documentation verified."),
+            "EXP-1083": decision("Ineligible", "Avery Chen", "2026-03-15T18:42:00.000Z", "2026 application was incomplete."),
+            "EXP-1126": decision("Eligible", "Avery Chen", "2026-03-22T14:22:00.000Z", "2026 documentation verified.")
+          },
+          [CURRENT_YEAR]: {
+            "EXP-1042": decision("Pending", "Avery Chen", "2026-11-18T14:10:00.000Z", "2027 review opened. Current registration needs verification."),
+            "EXP-1057": decision("Eligible", "Avery Chen", "2026-11-19T16:12:00.000Z", "2027 documentation verified."),
+            "EXP-1083": decision("Pending", "Avery Chen", "2026-11-19T19:05:00.000Z", "2027 review scheduled."),
+            "EXP-1126": decision("Ineligible", "Avery Chen", "2026-11-20T17:40:00.000Z", "2027 application was incomplete.")
+          }
+        },
+        exception: { status: "Open", actor: "", at: "", note: "" },
+        activity: []
+      };
+    }
+
+    const get = (id) => document.getElementById(id);
+    const search = get("exporter-search");
+    const directory = get("exporter-list");
+    const record = get("record");
+    const dialog = get("edit-dialog");
+    const dialogForm = get("dialog-form");
+    const reportYear = get("report-year");
+    const dateFormat = new Intl.DateTimeFormat("en-US", {
+      month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit",
+      second: "2-digit", timeZone: "America/New_York", timeZoneName: "short"
+    });
+    const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[character]);
+    const timestamp = (at) => `<time datetime="${escape(at)}">${escape(dateFormat.format(new Date(at)))}</time>`;
+    const badge = (status) => `<span class="status" data-status="${escape(status)}">${escape(status)}</span>`;
+
+    let selectedId = CASE_EXPORTER_ID;
+    let view = "exporters";
+    let activeTab = "eligibility";
+    let dialogAction = null;
+    let toastTimer;
+    let storageBlocked = false;
+    let state = loadState();
+
+    function showStorageWarning(message) {
+      const warning = get("storage-warning");
+      warning.textContent = message;
+      warning.hidden = false;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) return seedState();
+        const saved = JSON.parse(raw);
+        if (saved.version !== 1 || !saved.decisions?.[CURRENT_YEAR] || !Array.isArray(saved.activity)) {
+          throw new Error("Invalid demo storage");
+        }
+        // Closed-year decisions come from the same fixed snapshot on every load.
+        saved.decisions[CLOSED_YEAR] = seedState().decisions[CLOSED_YEAR];
+        return saved;
+      } catch (error) {
+        if (error instanceof SyntaxError || error.message === "Invalid demo storage") {
+          showStorageWarning("Saved demo data could not be read. The original records are shown. Reset the demo or save a new change to replace the saved copy.");
+        } else {
+          storageBlocked = true;
+          showStorageWarning("This browser has blocked local storage. Changes last until the page is closed or reloaded.");
+        }
+        return seedState();
+      }
+    }
+
+    function persist(nextState) {
+      state = nextState;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        storageBlocked = false;
+        get("storage-warning").hidden = true;
+      } catch {
+        storageBlocked = true;
+        showStorageWarning("This browser could not save the demo locally. Your changes are available until the page is closed or reloaded.");
+      }
+    }
+
+    function announce(message) {
+      clearTimeout(toastTimer);
+      const toast = get("toast");
+      toast.textContent = message;
+      toastTimer = setTimeout(() => { toast.textContent = ""; }, 5000);
+    }
+
+    function renderDirectory() {
+      const phrase = search.value.toLowerCase().trim();
+      const filtered = EXPORTERS.filter((item) => `${item.name} ${item.id}`.toLowerCase().includes(phrase));
+      if (!filtered.some((item) => item.id === selectedId)) selectedId = null;
+      get("exporter-count").textContent = `${filtered.length} ${filtered.length === 1 ? "exporter" : "exporters"}`;
+      directory.innerHTML = filtered.length ? filtered.map((item) => `
+        <li><button type="button" class="exporter-row" data-exporter="${item.id}" aria-pressed="${item.id === selectedId}">
+          <span class="initials" aria-hidden="true">${item.initials}</span>
+          <span><strong>${item.name}</strong><small>${item.id} · ${item.location}</small></span>
+          <span class="chevron" aria-hidden="true">›</span>
+        </button></li>`).join("") : '<li class="directory-empty"><strong>No matching exporters</strong>Try another name or exporter ID.</li>';
+    }
+
+    function renderYearCards(exporter) {
+      const past = state.decisions[CLOSED_YEAR][exporter.id];
+      const current = state.decisions[CURRENT_YEAR][exporter.id];
+      const hasException = exporter.id === CASE_EXPORTER_ID;
+      const needsReview = hasException && state.exception.status === "Open";
+      const exceptionText = needsReview ? `
+        <div class="exception" id="registration-exception">
+          <span aria-hidden="true" class="exception-icon">!</span>
+          <div class="exception-content"><strong>Registration needs verification</strong><p>Review the 2027 business registration before changing eligibility.</p></div>
+          <button id="review-exception" type="button" class="button secondary" data-record-action="exception">Review exception</button>
+        </div>` : `
+        <div class="exception is-resolved" id="registration-exception">
+          <span aria-hidden="true" class="exception-icon">✓</span>
+          <div class="exception-content"><strong>Registration exception resolved</strong><p>${escape(state.exception.actor)} verified the 2027 registration.</p></div>
+        </div>`;
+      return `
+        <div class="year-cards">
+          <section class="year-card" aria-label="2026 eligibility">
+            <div class="year-card-top"><h3>${CLOSED_YEAR}</h3><span class="year-state"><i class="lock" aria-hidden="true"></i>Locked</span></div>
+            ${badge(past.status)}
+            <p>Closed-year record</p>
+          </section>
+          <section class="year-card is-current" aria-label="2027 eligibility">
+            <div class="year-card-top"><h3>${CURRENT_YEAR}</h3><span class="year-state">Current year</span></div>
+            ${badge(current.status)}
+            <button id="change-eligibility" type="button" class="button edit-button" data-record-action="change" ${needsReview ? 'disabled aria-describedby="registration-exception"' : ""}>Change eligibility</button>
+          </section>
+        </div>
+        ${hasException ? exceptionText : ""}`;
+    }
+
+    function renderTimeline(exporter) {
+      const baseline = seedState().decisions;
+      const initial = [CURRENT_YEAR, CLOSED_YEAR].map((year) => {
+        const item = baseline[year][exporter.id];
+        return { year, title: "Eligibility recorded", summary: item.status, actor: item.actor, at: item.at, note: item.reason };
+      });
+      const events = state.activity.filter((event) => event.exporterId === exporter.id).slice().reverse().concat(initial);
+      return `<p class="timeline-date-note">Staff actions and decision history. Times shown in Eastern time.</p>
+        <ol class="timeline">${events.map((event) => `
+          <li><div>
+            <div class="event-heading"><strong>${escape(event.title)}</strong>${timestamp(event.at)}</div>
+            <p>${event.year} · ${escape(event.actor)} · ${escape(event.summary)}</p>
+            <p class="event-note">${escape(event.note)}</p>
+          </div></li>`).join("")}</ol>`;
+    }
+
+    function renderRecord() {
+      const exporter = EXPORTERS.find((item) => item.id === selectedId);
+      if (!exporter) {
+        record.innerHTML = '<div class="record-empty"><h2 id="record-title">Exporter record</h2><p>Select an exporter from the directory to see its eligibility by year.</p></div>';
+        return;
+      }
+      record.innerHTML = `
+        <header class="record-header">
+          <div class="record-heading">
+            <div><h2 id="record-title" class="record-title" tabindex="-1">${exporter.name}</h2><p class="record-meta">${exporter.location} · ${exporter.product}</p></div>
+            <span class="record-id">${exporter.id}</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Exporter details">
+            <button id="tab-eligibility" class="tab" type="button" role="tab" data-tab="eligibility" aria-selected="${activeTab === "eligibility"}" aria-controls="record-eligibility" tabindex="${activeTab === "eligibility" ? 0 : -1}">Eligibility</button>
+            <button id="tab-activity" class="tab" type="button" role="tab" data-tab="activity" aria-selected="${activeTab === "activity"}" aria-controls="record-activity" tabindex="${activeTab === "activity" ? 0 : -1}">Activity</button>
+          </div>
+        </header>
+        <div class="record-content" id="record-eligibility" role="tabpanel" aria-labelledby="tab-eligibility" tabindex="0" ${activeTab === "eligibility" ? "" : "hidden"}>${renderYearCards(exporter)}</div>
+        <div class="record-content" id="record-activity" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" ${activeTab === "activity" ? "" : "hidden"}>${renderTimeline(exporter)}</div>`;
+    }
+
+    function compileReport(year) {
+      return EXPORTERS.map((exporter) => ({
+        exporter,
+        decision: state.decisions[year][exporter.id],
+        exception: year === CURRENT_YEAR && exporter.id === CASE_EXPORTER_ID ? state.exception : null
+      }));
+    }
+
+    function renderReport() {
+      const year = Number(reportYear.value);
+      const rows = compileReport(year);
+      get("report-preview-title").textContent = `${year} report preview`;
+      const eligible = rows.filter((row) => row.decision.status === "Eligible").length;
+      get("report-total").textContent = `${rows.length} exporters · ${eligible} eligible`;
+      get("report-rows").innerHTML = rows.map(({ exporter, decision, exception }) => `<tr>
+        <th scope="row">${exporter.name}<small>${exporter.id} · ${exporter.location}</small></th>
+        <td>${badge(decision.status)}</td>
+        <td>${exception ? badge(exception.status) : "None"}</td>
+        <td>${escape(decision.actor)}<small>${timestamp(decision.at)}</small></td>
+      </tr>`).join("");
+    }
+
+    function csvCell(value) {
+      const text = String(value ?? "");
+      const safe = /^[\s\uFEFF]*[=+@-]|^[\t\r\n]/.test(text) ? `'${text}` : text;
+      return `"${safe.replaceAll('"', '""')}"`;
+    }
+
+    function downloadReport() {
+      const year = Number(reportYear.value);
+      const generated = new Date().toISOString();
+      const columns = ["Program", "Program year", "Exporter ID", "Exporter", "State", "Eligibility", "Decision by", "Decision time (UTC)", "Decision reason", "Exception", "Exception resolved by", "Exception resolved time (UTC)", "Exception note", "Generated time (UTC)", "Data mode"];
+      const rows = compileReport(year).map(({ exporter, decision, exception }) => [
+        PROGRAM, year, exporter.id, exporter.name, exporter.location, decision.status, decision.actor, decision.at, decision.reason,
+        exception?.status ?? "None", exception?.actor, exception?.at, exception?.note, generated, "Synthetic"
+      ]);
+      const csv = [columns, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+      const target = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = target;
+      link.download = `susta-eligibility-${year}.csv`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(target), 1000);
+      announce(`${year} eligibility report downloaded.`);
+    }
+
+    function showView(nextView, focusHeading = true) {
+      view = nextView;
+      for (const candidate of VIEWS) {
+        const active = candidate === view;
+        get(`${candidate}-view`).hidden = !active;
+        const navigation = get(`nav-${candidate}`);
+        if (active) navigation.setAttribute("aria-current", "page");
+        else navigation.removeAttribute("aria-current");
+      }
+      get("profile").hidden = view === "website";
+      if (view === "report") renderReport();
+      if (focusHeading) get(`${view}-title`).focus();
+    }
+
+    function showHandoffPreview(expanded, focusResult = false) {
+      get("handoff-preview").hidden = !expanded;
+      get("preview-handoff").setAttribute("aria-expanded", String(expanded));
+      if (focusResult) get("handoff-result").focus();
+    }
+
+    function refreshData() {
+      renderDirectory();
+      renderRecord();
+      if (view === "report") renderReport();
+    }
+
+    function openDialog(action) {
+      const exporter = EXPORTERS.find((item) => item.id === selectedId);
+      if (action !== "reset" && !exporter) return;
+      const baseline = exporter && state.decisions[CURRENT_YEAR][exporter.id];
+      dialogAction = { action, exporterId: exporter?.id, baseline };
+      const fields = get("dialog-fields");
+      const dialogTitle = get("dialog-title");
+      const context = get("dialog-context");
+      const confirmation = get("dialog-confirm");
+      context.textContent = exporter ? `${exporter.name} · Program year ${CURRENT_YEAR}` : "";
+      get("form-error").hidden = true;
+      if (action === "exception") {
+        dialogTitle.textContent = "Review exception";
+        confirmation.textContent = "Resolve exception";
+        fields.innerHTML = `
+          <div class="evidence"><strong>2027 business registration</strong><p>Simulated evidence · Registration ID DEMO-2027-1042</p><p>Juniper Ridge Foods · Active for program year 2027</p></div>
+          <label class="check-evidence"><input id="evidence-verified" type="checkbox" required>I verified the 2027 business registration.</label>
+          <div class="field"><label for="review-note">Resolution note</label><textarea id="review-note" required maxlength="240" aria-describedby="dialog-note-help"></textarea><p class="field-help" id="dialog-note-help">Add a short note for the activity log.</p></div>`;
+      } else if (action === "change") {
+        dialogTitle.textContent = "Change eligibility";
+        confirmation.textContent = "Save eligibility";
+        fields.innerHTML = `
+          <div class="field"><label for="new-status">New eligibility</label>
+            <select id="new-status" required><option value="">Select a status</option>${STATUSES.filter((status) => status !== baseline.status).map((status) => `<option>${status}</option>`).join("")}</select>
+            <p class="field-help">Current status is ${escape(baseline.status)}.</p>
+          </div>
+          <div class="field"><label for="review-note">Reason for change</label><textarea id="review-note" required maxlength="240" aria-describedby="dialog-note-help"></textarea><p class="field-help" id="dialog-note-help">This reason is included in the activity log and annual CSV.</p></div>`;
+      } else {
+        dialogTitle.textContent = "Reset demo";
+        context.textContent = "Restore the original records and clear the changes saved in this browser.";
+        confirmation.textContent = "Reset demo data";
+        fields.innerHTML = "";
+      }
+      dialog.showModal();
+      (fields.querySelector("input, select") ?? get("dialog-cancel")).focus();
+    }
+
+    function showFieldError(message, field) {
+      const error = get("form-error");
+      error.textContent = message;
+      error.hidden = false;
+      if (field) {
+        field.setAttribute("aria-invalid", "true");
+        field.setAttribute("aria-errormessage", "form-error");
+        field.focus();
+      }
+    }
+
+    function submitDialog(event) {
+      event.preventDefault();
+      if (!dialogAction) return;
+      const { action, exporterId, baseline } = dialogAction;
+      if (action === "reset") {
+        persist(seedState());
+        dialog.close();
+        search.value = "";
+        reportYear.value = String(CURRENT_YEAR);
+        showHandoffPreview(false);
+        selectedId = CASE_EXPORTER_ID;
+        activeTab = "eligibility";
+        refreshData();
+        showView("exporters");
+        announce("Demo reset to its original records.");
+        return;
+      }
+
+      const fields = get("dialog-fields");
+      for (const field of fields.querySelectorAll("[aria-invalid]")) {
+        field.removeAttribute("aria-invalid");
+        field.removeAttribute("aria-errormessage");
+      }
+      const noteField = get("review-note");
+      const newStatus = get("new-status");
+      const evidence = get("evidence-verified");
+      const note = noteField.value.trim();
+      if (evidence && !evidence.checked) return showFieldError("Confirm that you verified the registration.", evidence);
+      if (newStatus && !STATUSES.includes(newStatus.value)) return showFieldError("Choose an eligibility status.", newStatus);
+      if (!note) return showFieldError(action === "exception" ? "Enter a resolution note." : "Enter a reason for the change.", noteField);
+      if (Array.from(note).length > 240) return showFieldError("Use 240 characters or fewer.", noteField);
+
+      const latest = storageBlocked ? state : loadState();
+      const next = structuredClone(latest);
+      const current = next.decisions[CURRENT_YEAR][exporterId];
+      const at = new Date().toISOString();
+      const staffEvent = { exporterId, year: CURRENT_YEAR, actor: STAFF_ACTOR, at, note };
+      let message;
+      if (action === "exception") {
+        if (exporterId !== CASE_EXPORTER_ID || next.exception.status !== "Open") {
+          return showFieldError("This exception is already resolved. Close the dialog to see the current record.");
+        }
+        next.exception = { status: "Resolved", actor: STAFF_ACTOR, at, note };
+        next.activity.push({ ...staffEvent, title: "Exception resolved", summary: "Open → Resolved" });
+        message = "Registration verified. You can now change 2027 eligibility.";
+      } else {
+        if (current.at !== baseline.at || current.status !== baseline.status) {
+          return showFieldError("Another tab changed this decision. Close the dialog and review the current record before editing.");
+        }
+        if (exporterId === CASE_EXPORTER_ID && next.exception.status !== "Resolved") {
+          return showFieldError("Resolve the registration exception before changing eligibility.");
+        }
+        next.decisions[CURRENT_YEAR][exporterId] = decision(newStatus.value, STAFF_ACTOR, at, note);
+        next.activity.push({ ...staffEvent, title: "Eligibility changed", summary: `${current.status} → ${newStatus.value}` });
+        message = `2027 eligibility saved as ${newStatus.value}.`;
+      }
+      persist(next);
+      dialog.close();
+      refreshData();
+      (get("change-eligibility") ?? get("record-title")).focus({ preventScroll: true });
+      announce(message);
+    }
+
+    search.addEventListener("input", refreshData);
+    directory.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-exporter]");
+      if (!button) return;
+      selectedId = button.dataset.exporter;
+      activeTab = "eligibility";
+      refreshData();
+      get("record-title").focus({ preventScroll: window.innerWidth > 621 });
+    });
+    record.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-tab]");
+      const action = event.target.closest("[data-record-action]");
+      if (tab) {
+        activeTab = tab.dataset.tab;
+        renderRecord();
+        get(`tab-${activeTab}`).focus({ preventScroll: true });
+      }
+      if (action && !action.disabled) openDialog(action.dataset.recordAction);
+    });
+    record.addEventListener("keydown", (event) => {
+      if (!event.target.matches("[data-tab]") || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === "Home") activeTab = "eligibility";
+      else if (event.key === "End") activeTab = "activity";
+      else activeTab = activeTab === "eligibility" ? "activity" : "eligibility";
+      renderRecord();
+      get(`tab-${activeTab}`).focus({ preventScroll: true });
+    });
+    get("nav-website").addEventListener("click", () => showView("website"));
+    get("nav-exporters").addEventListener("click", () => showView("exporters"));
+    get("nav-report").addEventListener("click", () => showView("report"));
+    get("preview-handoff").addEventListener("click", () => {
+      const expanded = get("handoff-preview").hidden;
+      showHandoffPreview(expanded, expanded);
+    });
+    get("open-staff-review").addEventListener("click", () => {
+      search.value = "";
+      selectedId = CASE_EXPORTER_ID;
+      activeTab = "eligibility";
+      refreshData();
+      showView("exporters", false);
+      get("record-title").focus();
+    });
+    reportYear.addEventListener("change", renderReport);
+    get("download-report").addEventListener("click", downloadReport);
+    get("reset-demo").addEventListener("click", () => openDialog("reset"));
+    get("dialog-cancel").addEventListener("click", () => dialog.close());
+    dialogForm.addEventListener("submit", submitDialog);
+    dialog.addEventListener("close", () => { dialogAction = null; });
+    window.addEventListener("storage", (event) => {
+      if (event.key !== STORAGE_KEY) return;
+      state = loadState();
+      // Leave the user's current focus and input alone while a form is open.
+      if (!dialog.open) refreshData();
+    });
+
+    refreshData();
+  </script>
+</body>
+</html>
