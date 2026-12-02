@@ -4,21 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Review one fictional pesticide label, verify a correction and export the approved record.">
-  <title>Label review demo | Lacchi Software</title>
+  <meta name="description" content="Explore a prototype workspace for reviewing a fictional pesticide label.">
+  <title>Label review workspace | Lacchi Software</title>
   <style>
 :root {
   color-scheme: light;
   --ink: #000;
   --paper: #fff;
-  --muted: #484848;
-  --rule: #d6d6d6;
-  --control: #777;
-  --tint: #f4f4f4;
-  --content: 1040px;
+  --muted: #464646;
+  --line: #cecece;
+  --control: #707070;
+  --surface: #f4f4f4;
   --edge: 28px;
+  --width: 1120px;
   --sans: "Segoe UI", Arial, sans-serif;
 }
 
@@ -26,187 +25,57 @@
 [hidden] { display: none !important; }
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
-  font: 16px/1.55 var(--sans);
+  background: var(--paper);
+  font: 16px/1.5 var(--sans);
 }
-::selection { color: var(--paper); background: var(--ink); }
 h1, h2, h3, p, dl, dd { margin: 0; }
 h1 {
-  margin-bottom: .44em;
-  font-size: 2.65rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: -.032em;
 }
-h2 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.28;
-  letter-spacing: -.015em;
-}
-h3 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
-a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+h2 { font-size: 1.22rem; line-height: 1.28; font-weight: 700; letter-spacing: -.012em; }
+h3 { font-size: 1rem; line-height: 1.35; font-weight: 700; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-button, input, textarea { font: inherit; }
-:is(a, button, input, textarea, summary, [tabindex="-1"]):focus-visible {
+button, input, textarea, select { font: inherit; }
+::selection { color: var(--paper); background: var(--ink); }
+:is(a, button, input, textarea, select, summary, [tabindex="-1"]):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-.shell { width: min(calc(100% - var(--edge) * 2), var(--content)); margin-inline: auto; }
+.shell { width: min(calc(100% - var(--edge) * 2), var(--width)); margin-inline: auto; }
 .skip {
   position: absolute;
-  z-index: 10;
-  left: 12px;
+  z-index: 2;
   top: 8px;
-  transform: translateY(-180%);
+  left: 12px;
   background: var(--paper);
   padding: 8px 12px;
+  transform: translateY(-190%);
 }
 .skip:focus { transform: translateY(0); }
 
-.masthead { border-bottom: 1px solid var(--rule); }
-.header-line {
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.brand { font-size: .9rem; font-weight: 700; }
-main.shell { padding-block: 39px 58px; }
-.intro { margin-bottom: 30px; }
-.intro p { max-width: 63ch; color: var(--muted); }
-
-.review { border-top: 1px solid var(--ink); }
-.record-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 18px;
-  padding-block: 15px 16px;
-}
-.record-header p { color: var(--muted); font-size: .88rem; }
-.record-header h2 + p { margin-top: 3px; }
-.record-header .step { flex-shrink: 0; color: var(--ink); font-size: .85rem; font-weight: 650; }
-
-.workspace { display: grid; grid-template-columns: minmax(0, 1fr); }
-.workspace[data-source-open="true"] {
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr);
-  column-gap: 24px;
-}
-.workspace :is(.fields, .source) { min-width: 0; }
-.fields > h3, .source > h3 { margin-bottom: 7px; }
-.field-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: left;
-  font-size: .94rem;
-  font-variant-numeric: tabular-nums;
-}
-.field-table :is(th, td) {
-  padding: 9px 11px;
-  border-bottom: 1px solid var(--rule);
-  vertical-align: middle;
-  overflow-wrap: anywhere;
-}
-.field-table :is(th, td):first-child { padding-inline-start: 8px; }
-.field-table :is(th, td):last-child { padding-inline-end: 8px; }
-.field-table thead th { font-size: .79rem; color: var(--muted); }
-.field-table thead th:first-child { width: 36%; }
-.field-table tbody th { font-weight: 650; }
-.field-table tbody tr.mismatch { background: var(--tint); }
-.field-table tbody tr.mismatch :is(th, td) { font-weight: 700; }
-.field-table .citation { max-width: 100%; }
-.field-description { margin-top: 8px; color: var(--muted); font-size: .88rem; }
-.source {
-  padding-inline-start: 23px;
-  border-inline-start: 1px solid var(--rule);
-}
-.source > p { color: var(--muted); font-size: .88rem; }
-.source-lines { margin-top: 10px; }
-.source-line {
-  display: grid;
-  grid-template-columns: minmax(2rem, max-content) minmax(0, 1fr);
-  gap: 8px;
-  padding: 7px 8px;
-  border-bottom: 1px solid var(--rule);
-  font-size: .91rem;
-  overflow-wrap: anywhere;
-}
-.source-line dt { color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
-.line-number { display: inline-block; margin-inline-end: 8px; }
-.source-line[data-active="true"] { background: var(--tint); outline: 1px solid var(--ink); outline-offset: -1px; }
-.source-line[data-active="true"] dd { font-weight: 650; }
-
-.action {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 12px 22px;
-  padding-block: 16px;
-  margin-top: 20px;
-  border-block: 1px solid var(--rule);
-}
-.action:has(+ .workspace) { margin: 0 0 18px; }
-.instruction { min-width: 0; }
-.instruction h3 { font-size: 1.1rem; }
-.instruction p { margin-top: 4px; max-width: 61ch; color: var(--muted); font-size: .94rem; overflow-wrap: anywhere; }
-#review-value { margin-top: 9px; color: var(--ink); font-weight: 650; }
-#review-warning { padding-inline-start: 9px; border-inline-start: 2px solid var(--ink); color: var(--ink); }
-.controls { min-width: 0; align-self: center; }
-.controls:has(.review-form:not([hidden])) { width: min(360px, 42vw); }
-.review-form > label { display: block; font-weight: 650; font-size: .91rem; }
-.review-form > label:not(:first-child) { margin-top: 10px; }
-.value-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
-.optional { color: var(--muted); font-weight: 400; }
-.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; }
-.field-error { margin-block: 4px 8px; font-size: .87rem; font-weight: 700; }
-.notice { margin-top: 11px; color: var(--muted); font-size: .89rem; }
-.notice:empty { margin-top: 0; }
-.findings { margin-top: 21px; padding-block: 13px; border-block: 1px solid var(--rule); }
-.findings h3 { margin-bottom: 7px; }
-.findings li { overflow-wrap: anywhere; }
-.approval-summary {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 16px;
-  padding: 12px;
-  background: var(--tint);
-}
-.approval-summary dt { color: var(--muted); font-size: .86rem; }
-.approval-summary dd { font-weight: 650; }
-
 .button {
-  min-height: 44px;
-  max-width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 14px;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 13px;
   color: var(--ink);
   background: var(--paper);
-  font-size: .92rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font-size: .89rem;
   font-weight: 650;
-  line-height: 1.28;
+  line-height: 1.25;
   text-align: center;
   text-decoration: none;
 }
-.button.primary, .button--primary {
-  background: var(--ink);
-  color: var(--paper);
-}
-.button:not(:disabled), summary { cursor: pointer; }
-.button:disabled {
-  color: var(--muted);
-  background: var(--tint);
-  border-color: var(--rule);
-  cursor: not-allowed;
-}
+.button.primary { color: var(--paper); background: var(--ink); }
 .button-link, .citation {
   display: inline-flex;
   align-items: center;
@@ -218,63 +87,228 @@ main.shell { padding-block: 39px 58px; }
   background: transparent;
   font-size: .86rem;
   font-weight: 650;
-  line-height: 1.22;
+  line-height: 1.25;
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
-.button-link:hover, .citation:hover { text-decoration-thickness: 2px; }
+.button:disabled, .button-link:disabled, .citation:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+.button:disabled { background: var(--surface); }
+:is(.button, .button-link, .citation):not(:disabled), summary { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  .button:hover:not(:disabled) { background: #ededed; }
-  .button.primary:hover:not(:disabled), .button--primary:hover:not(:disabled) { background: #292929; }
+  .button:hover:not(:disabled) { background: #eaeaea; }
+  .button.primary:hover:not(:disabled) { background: #282828; }
+  .button-link:hover:not(:disabled), .citation:hover:not(:disabled) { text-decoration-thickness: 2px; }
 }
 .button:active:not(:disabled) { transform: translateY(1px); }
 
-input, textarea {
+input:not([type="checkbox"]), textarea {
   display: block;
   width: 100%;
   min-height: 44px;
   margin-block: 6px;
-  padding: 9px 10px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--paper);
   border: 1px solid var(--control);
   border-radius: 3px;
-  background: var(--paper);
-  color: var(--ink);
 }
+input::placeholder, textarea::placeholder { color: var(--muted); }
 textarea { resize: vertical; }
-[aria-invalid="true"] { border: 2px solid var(--ink) !important; }
+input[type="checkbox"] { accent-color: var(--ink); }
+[aria-invalid="true"] { outline: 1px solid var(--ink); outline-offset: -2px; }
 
-@media (max-width: 680px) {
-  :root { --edge: 18px; }
-  h1 { font-size: 2.15rem; }
-  main.shell { padding-top: 26px; }
-  .intro { margin-bottom: 23px; }
-  .workspace[data-source-open="true"] { grid-template-columns: minmax(0, 1fr); }
-  .source { margin-top: 16px; padding: 14px 0 0; border-inline-start: 0; border-top: 1px solid var(--rule); }
-  .action { margin-top: 17px; grid-template-columns: minmax(0, 1fr); }
-  .controls:has(.review-form:not([hidden])) { width: 100%; }
-  #primary-action:only-child, #primary-action:has(+ [hidden]) { width: 100%; }
-  .field-table { font-size: .86rem; }
-  .field-table :is(th, td) { padding-inline: 5px; }
-  .field-table :is(th, td):first-child { padding-inline-start: 5px; }
-  .field-table :is(th, td):last-child { padding-inline-end: 5px; }
-  .field-table thead th { font-size: .73rem; }
-  .field-table .citation { font-size: .75rem; }
+.masthead { border-bottom: 1px solid var(--line); }
+.header-line {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
 }
-@media (max-width: 360px) {
-  :root { --edge: 14px; }
-  h1 { font-size: 1.85rem; }
-  .field-table thead th:first-child { width: 37%; }
-  .field-table thead th:nth-child(2) { width: 22%; }
-  .field-table thead th:nth-child(3) { width: 25%; }
-  .field-table thead th:not(:first-child) { padding-inline: 3px; }
-  .field-table .citation { white-space: nowrap; }
-  .field-table tbody td:last-child { padding-inline: 3px; }
-  .approval-summary { column-gap: 8px; }
-  .record-header { column-gap: 7px; }
-  .record-header .step { font-size: .79rem; }
+.brand { font-size: .9rem; font-weight: 700; }
+main.shell { padding-block: 37px 58px; }
+.intro { margin-bottom: 27px; }
+.intro p { max-width: 65ch; margin-top: 8px; color: var(--muted); }
+
+.record-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-block: 13px;
+  border-block: 1px solid var(--ink);
 }
+.record-bar > div { min-width: 0; }
+.record-meta { margin-top: 3px; color: var(--muted); font-size: .89rem; }
+.record-meta strong { color: var(--ink); }
+.output-actions, .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; }
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  margin-top: 21px;
+}
+.data-panel, .source-panel { min-width: 0; }
+.data-panel { padding-inline-end: 21px; }
+.source-panel { padding-inline-start: 21px; border-inline-start: 1px solid var(--line); }
+.data-panel > p, .source-panel > p, .data-panel > header p, .source-panel > header p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .87rem;
+}
+.field-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 10px;
+  text-align: left;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.field-table :is(th, td) {
+  padding: 7px 7px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.field-table thead th { color: var(--muted); font-size: .77rem; }
+.field-table thead th:first-child { width: 26%; }
+.field-table thead th:nth-child(4) { width: 24%; }
+.field-table thead th:last-child { width: 16%; }
+.field-table tbody th { font-weight: 650; }
+.field-table tbody tr:is(.mismatch, [data-mismatch="true"]) { background: var(--surface); }
+.field-table .citation { min-height: 35px; max-width: 100%; font-size: .82rem; }
+.field-table .field-input { min-height: 37px; margin: 0; padding: 5px 7px; font-size: .89rem; }
+.field-error { margin-top: 4px; color: var(--ink); font-size: .8rem; font-weight: 700; overflow-wrap: anywhere; }
+.field-difference { margin-top: 4px; color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+
+.source-sheet { margin-top: 10px; padding: 13px; border: 1px solid var(--line); }
+.source-title { font-size: 1.08rem; font-weight: 700; }
+.source-meta { margin-bottom: 10px; color: var(--muted); font-size: .83rem; }
+.source-lines { margin: 0; }
+.source-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.source-line:first-child { border-top: 1px solid var(--line); }
+.source-line dt { min-width: 0; }
+.source-line dd { min-width: 0; font-variant-numeric: tabular-nums; }
+.line-number { display: inline-block; margin-inline-end: 7px; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.source-line[data-active="true"] {
+  background: var(--surface);
+  font-weight: 650;
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.review-bar { margin-top: 25px; padding-top: 13px; border-top: 1px solid var(--ink); }
+.review-bar > p { margin-top: 4px; }
+.role-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 7px 13px; }
+.role-button {
+  min-height: 44px;
+  padding: 6px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  font-size: .87rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.role-button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .role-button[aria-pressed="false"]:hover { background: var(--surface); }
+}
+#editor-controls, #reviewer-controls { max-width: 58ch; }
+#editor-controls p, #reviewer-controls p { margin-top: 5px; }
+.field-label { display: block; margin-top: 8px; font-weight: 650; font-size: .89rem; }
+.note-input { max-width: 100%; }
+.optional { color: var(--muted); font-weight: 400; }
+#return-note, #saved-editor-note { overflow-wrap: anywhere; }
+#reviewer-hint { color: var(--muted); font-size: .89rem; }
+.field-input[readonly] { border-color: transparent; background: transparent; }
+.notice, #notice { margin-top: 9px; color: var(--muted); font-size: .89rem; }
+.notice:empty, #notice:empty { margin-top: 0; }
+.history-panel { margin-top: 19px; border-block: 1px solid var(--line); }
+.history-panel summary { padding-block: 10px; min-height: 44px; width: fit-content; font-weight: 650; }
+.history-panel ol, .history-panel ul { margin: 0; padding: 0 0 12px 20px; }
+.history-panel li { padding-block: 4px; overflow-wrap: anywhere; }
+
+dialog {
+  width: min(100% - 28px, 640px);
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+dialog::backdrop { background: #0009; }
+dialog p { margin-top: 7px; }
+dialog .button-row { margin-top: 13px; }
+.dialog-body { overflow-wrap: anywhere; }
+#findings-content ul { margin-block: 10px; padding-inline-start: 22px; }
+#findings-content h3 { margin-top: 13px; }
+#findings-content li { padding-block: 3px; }
+#findings-content table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: .87rem; }
+#findings-content :is(th, td) { border-bottom: 1px solid var(--line); padding: 7px 5px; vertical-align: top; overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .data-panel { padding-inline-end: 0; }
+  .source-panel { margin-top: 18px; padding: 13px 0 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+  .source-line { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  :root { --edge: 16px; }
+  main.shell { padding-top: 23px; }
+  h1 { font-size: 1.95rem; }
+  .intro { margin-bottom: 19px; }
+  .record-bar { gap: 9px; }
+  .workspace-grid { margin-top: 15px; }
+  .field-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .field-table tbody { display: block; }
+  .field-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 9px;
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--line);
+  }
+  .field-table tbody tr:first-child { border-top: 1px solid var(--line); }
+  .field-table tbody th { grid-column: 1 / -1; font-size: .95rem; }
+  .field-table tbody :is(th, td) { display: block; min-width: 0; border: 0; padding: 0 3px; }
+  .field-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .field-table .citation, .field-table .field-input { min-height: 44px; }
+  .field-table .field-input { margin-top: 2px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
   .button:active:not(:disabled) { transform: none; }
@@ -282,117 +316,111 @@ textarea { resize: vertical; }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the demo</a>
+  <a class="skip" href="#main">Skip to record</a>
   <header class="masthead">
     <div class="shell header-line">
       <p class="brand">Lacchi Software</p>
-      <button class="button-link" id="reset" type="button">Restart demo</button>
+      <button type="button" class="button-link" id="reset">Reset sample</button>
     </div>
   </header>
-  <main class="shell" id="main">
-    <header class="intro">
-      <h1>Label review demo</h1>
-      <p>Review one fictional pesticide label. Check the source, correct a field, then approve and export the record.</p>
-    </header>
-    <noscript><p>Enable JavaScript to try the review.</p></noscript>
 
-    <section class="review" aria-labelledby="record-title">
-      <header class="record-header">
-        <div><h2 id="record-title">Asterline 24</h2><p>Sample label · Revision 04</p></div>
-        <p class="step" id="progress" aria-live="polite">Step 1 of 4</p>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>Label review workspace</h1>
+      <p>Explore a fictional label, compare the extracted data with the source, and try editing or reviewing the record.</p>
+    </header>
+    <noscript><p>Enable JavaScript to use the workspace.</p></noscript>
+
+    <section aria-labelledby="record-heading">
+      <header class="record-bar">
+        <div>
+          <h2 id="record-heading">Asterline 24</h2>
+          <p class="record-meta">LR-017 · Label revision 04 · <strong id="record-status" aria-live="polite">Draft</strong><span id="dirty-status" hidden> · Unsaved edits</span></p>
+        </div>
+        <div class="output-actions">
+          <button class="button" type="button" id="preview-findings" aria-haspopup="dialog">View findings</button>
+          <button class="button" type="button" id="download-json">Export JSON</button>
+        </div>
       </header>
 
-      <div class="workspace" id="workspace" data-source-open="false">
-        <section class="fields" aria-labelledby="fields-heading">
-          <h3 id="fields-heading">Field comparison</h3>
-          <table class="field-table" aria-describedby="field-description">
-            <thead><tr><th scope="col">Field</th><th scope="col">Extracted</th><th scope="col">Reference</th><th scope="col">Source</th></tr></thead>
-            <tbody id="fields"></tbody>
-          </table>
-          <p class="field-description" id="field-description">The extraction and reference values are preloaded sample data.</p>
-        </section>
-
-        <section class="source" id="source" aria-labelledby="source-heading" hidden>
-          <h3 id="source-heading">Source label</h3>
-          <p>Asterline 24 · Page 1</p>
-          <dl class="source-lines" id="source-lines"></dl>
-        </section>
+      <div class="role-switch" role="group" aria-label="Simulated review role">
+        <button class="role-button" type="button" id="role-editor" aria-pressed="true">Editor</button>
+        <button class="role-button" type="button" id="role-reviewer" aria-pressed="false">Second reviewer</button>
       </div>
 
-      <section class="action" id="action" aria-labelledby="action-heading">
-        <div class="instruction">
-          <h3 id="action-heading" tabindex="-1">Check the source</h3>
-          <p id="action-detail">The extracted concentration (8.0%) differs from the reference (3.0%). Check the original label.</p>
-          <p id="review-value" hidden></p>
-          <p id="review-note" hidden></p>
-          <p id="review-warning" hidden></p>
+      <form id="record-form" novalidate>
+        <div class="workspace-grid">
+          <section class="data-panel" aria-labelledby="fields-heading">
+            <h3 id="fields-heading">Label fields</h3>
+            <p class="panel-copy" id="fields-description">The extraction and reference values are preloaded. Edit any reviewed value or select a source line.</p>
+            <table class="field-table" role="table" aria-describedby="fields-description">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Field</th><th scope="col" role="columnheader">Extracted</th><th scope="col" role="columnheader">Reference</th><th scope="col" role="columnheader">Reviewed</th><th scope="col" role="columnheader">Source</th></tr></thead>
+              <tbody id="fields" role="rowgroup"></tbody>
+            </table>
+          </section>
+
+          <section class="source-panel" id="source" aria-labelledby="source-heading">
+            <h3 id="source-heading">Source label</h3>
+            <div class="source-sheet">
+              <p class="source-title">Asterline 24</p>
+              <p class="source-meta">Fictional label · Page 1</p>
+              <dl class="source-lines" id="source-lines"></dl>
+              <button class="button-link" id="use-source-value" type="button" hidden></button>
+            </div>
+          </section>
         </div>
-        <div class="controls">
-          <div class="button-row">
-            <button type="button" class="button primary" id="primary-action" aria-controls="source">Open source label</button>
-            <button type="button" class="button-link" id="edit-correction" hidden>Edit correction</button>
-          </div>
 
-          <form class="review-form" id="correction-form" novalidate hidden>
-            <label for="corrected">Corrected value (%)</label>
-            <div class="value-input">
-              <input id="corrected" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="value-error">
-              <button type="button" class="button" id="use-source-value">Use 3.0% from source</button>
-            </div>
-            <p id="value-error" class="field-error" role="alert" hidden></p>
-            <label for="reason">Review note <span class="optional">(optional)</span></label>
-            <textarea id="reason" rows="2" maxlength="240"></textarea>
+        <section class="review-bar" aria-labelledby="review-heading">
+          <h3 id="review-heading">Record review</h3>
+          <p id="return-note" hidden></p>
+          <div id="editor-controls">
+            <label class="field-label" for="editor-note">Editor note <span class="optional">(optional)</span></label>
+            <textarea class="note-input" id="editor-note" rows="2" maxlength="500"></textarea>
             <div class="button-row">
-              <button type="submit" class="button primary" id="save-correction">Save correction</button>
-              <button type="button" class="button-link" id="cancel-edit" hidden>Cancel edit</button>
-            </div>
-          </form>
-
-          <div id="verify-controls" hidden>
-            <div class="button-row">
-              <button type="button" class="button primary" id="approve" disabled>Approve record</button>
-              <button type="button" class="button-link" id="return-record">Return for correction</button>
+              <button class="button primary" type="submit" id="save-edits">Save edits</button>
+              <button class="button" type="button" id="send-review">Send for review</button>
+              <button class="button-link" type="button" id="discard-edits" hidden>Discard unsaved edits</button>
             </div>
           </div>
-
-          <form class="review-form" id="return-form" novalidate hidden>
-            <label for="return-note">Reason for return</label>
-            <textarea id="return-note" rows="2" maxlength="240" aria-describedby="return-error"></textarea>
-            <p id="return-error" class="field-error" role="alert" hidden></p>
+          <div id="reviewer-controls" hidden>
+            <p id="saved-editor-note" hidden></p>
+            <p id="reviewer-hint"></p>
+            <label class="field-label" for="reviewer-note">Decision note <span class="optional">(optional)</span></label>
+            <textarea class="note-input" id="reviewer-note" rows="2" maxlength="500"></textarea>
             <div class="button-row">
-              <button type="submit" class="button primary" id="confirm-return">Return record</button>
-              <button type="button" class="button-link" id="cancel-return">Cancel</button>
+              <button class="button primary" type="button" id="approve">Approve record</button>
+              <button class="button" type="button" id="return-record">Request changes</button>
             </div>
-          </form>
-
-          <div class="button-row" id="export-controls" hidden>
-            <button type="button" class="button primary" id="download-json">Download JSON</button>
-            <button type="button" class="button-link" id="preview-findings" aria-expanded="false" aria-controls="findings-preview">Preview findings</button>
           </div>
-        </div>
-        <dl class="approval-summary" id="approved-summary" aria-label="Approved concentration" hidden>
-          <div><dt>Extracted value</dt><dd>8.0%</dd></div>
-          <div><dt>Approved value</dt><dd id="approved-value">3.0%</dd></div>
-          <div><dt>Evidence</dt><dd>Page 1, line 08</dd></div>
-        </dl>
-      </section>
+          <p class="notice" id="notice" role="status"></p>
+        </section>
+      </form>
 
-      <p class="notice" id="notice" role="status"></p>
-      <section class="findings" id="findings-preview" aria-labelledby="findings-heading" hidden>
-        <h3 id="findings-heading" tabindex="-1">Findings Report</h3>
-        <ul id="findings-list"></ul>
-        <button type="button" class="button" id="download-findings">Download findings</button>
-      </section>
+      <details class="history-panel">
+        <summary>Activity</summary>
+        <p id="empty-history">No activity yet.</p>
+        <ol id="history" hidden></ol>
+      </details>
     </section>
   </main>
 
-  <dialog id="reset-dialog" aria-labelledby="reset-heading">
-    <form method="dialog">
-      <h2 id="reset-heading">Restart the review?</h2>
-      <p>This clears your progress on this sample label.</p>
+  <dialog class="report-dialog" id="findings-dialog" aria-labelledby="findings-heading">
+    <div class="dialog-body">
+      <h2 id="findings-heading" tabindex="-1">Findings report</h2>
+      <div id="findings-content"></div>
+      <div class="button-row">
+        <button class="button primary" type="button" id="download-findings">Download report</button>
+        <form method="dialog"><button class="button" id="close-findings">Close</button></form>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="report-dialog" id="reset-dialog" aria-labelledby="reset-heading">
+    <form class="dialog-body" method="dialog">
+      <h2 id="reset-heading">Reset the sample?</h2>
+      <p>This clears your edits and review activity in this browser.</p>
       <div class="button-row">
         <button class="button" value="cancel" autofocus>Cancel</button>
-        <button type="button" class="button primary" id="confirm-reset">Restart</button>
+        <button class="button primary" type="button" id="confirm-reset">Reset sample</button>
       </div>
     </form>
   </dialog>
@@ -401,20 +429,20 @@ textarea { resize: vertical; }
     'use strict';
 
     const fields = [
-      { key: 'active_ingredient', name: 'Active ingredient', line: '06', extracted: 'Aster-24', reference: 'Aster-24' },
-      { key: 'concentration_percent', name: 'Concentration', line: '08', extracted: 8, reference: 3, unit: '%' },
-      { key: 'formulation_code', name: 'Formulation code', line: '11', extracted: 'F-24', reference: 'F-24' },
-      { key: 'label_revision', name: 'Label revision', line: '14', extracted: '04', reference: '04' },
+      { key: 'active_ingredient', label: 'Active ingredient', line: '06', extracted: 'Aster-24', source: 'Aster-24' },
+      { key: 'concentration_percent', label: 'Concentration', line: '08', extracted: 8, source: 3, unit: 'percent' },
+      { key: 'formulation_code', label: 'Formulation code', line: '11', extracted: 'F-24', source: 'F-24' },
+      { key: 'label_revision', label: 'Label revision', line: '14', extracted: '04', source: '04' },
     ];
-    const concentration = fields[1];
+    const statuses = { draft: 'Draft', in_review: 'In review', changes_requested: 'Changes requested', approved: 'Approved' };
     const recordId = 'LR-017';
     const documentId = 'asterline-24-label';
-    const storageKey = 'lacchi-label-review-synthetic-v1';
-    const sourceOnlyReason = 'Source cited: page 1, line 08.';
+    const storageKey = 'lacchi-label-workspace-v1';
+    const previousKey = 'lacchi-label-review-synthetic-v1';
     const byId = id => document.getElementById(id);
     const percentFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 12, useGrouping: false });
+    const inputFor = field => byId(`reviewed-${field.key}`);
     const format = (field, value) => field.unit ? `${percentFormat.format(value)}%` : value;
-    const validPercent = value => Number.isFinite(value) && value >= 0 && value <= 100;
 
     function element(tag, text, className) {
       const node = document.createElement(tag);
@@ -424,285 +452,309 @@ textarea { resize: vertical; }
     }
 
     function initialState() {
-      return { value: concentration.extracted, stage: 'extraction', correction: null, approvedAt: null, returnNote: '', history: [] };
+      return {
+        values: Object.fromEntries(fields.map(field => [field.key, field.extracted])),
+        status: 'draft', editorNote: '', decisionNote: '', approvedAt: null, history: [],
+      };
+    }
+
+    function migratePrevious(saved) {
+      const next = initialState();
+      if (!saved?.correction || !Number.isFinite(saved.value) || saved.value < 0 || saved.value > 100) return next;
+      const statusMap = { extraction: 'draft', second: 'in_review', returned: 'changes_requested', approved: 'approved' };
+      next.values.concentration_percent = saved.value;
+      next.status = statusMap[saved.stage] || 'draft';
+      next.editorNote = typeof saved.correction.reason === 'string' ? saved.correction.reason : '';
+      next.decisionNote = typeof saved.returnNote === 'string' ? saved.returnNote : '';
+      next.history = Array.isArray(saved.history) ? saved.history : [];
+      next.approvedAt = next.status === 'approved' ? saved.approvedAt : null;
+      return next;
     }
 
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey));
-        const validStage = ['extraction', 'second', 'returned', 'approved'].includes(saved?.stage);
-        const hasCorrection = saved?.correction && validPercent(saved.value) && typeof saved.correction.reason === 'string'
-          && (saved.stage !== 'approved' || saved.value === concentration.reference);
-        if (validStage && Array.isArray(saved.history) && (hasCorrection || (saved.stage === 'extraction' && saved.value === concentration.extracted))) return saved;
+        if (saved && Object.hasOwn(statuses, saved.status) && fields.every(field => typeof saved.values?.[field.key] === typeof field.extracted)
+          && typeof saved.editorNote === 'string' && typeof saved.decisionNote === 'string' && Array.isArray(saved.history)) return saved;
+        return migratePrevious(JSON.parse(localStorage.getItem(previousKey)));
       } catch {
-        // The review is usable when local browser storage is unavailable.
+        return initialState();
       }
-      return initialState();
     }
 
     let state = loadState();
-    let secondReviewer = false;
-    let selectedLine = null;
-    let seenConcentration = false;
-    let returning = false;
-    let editingCorrection = false;
+    let role = 'editor';
+    let activeField = null;
+    let reportData = null;
 
     function persist() {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-      catch { /* Keep the review in this tab. */ }
+      catch { /* The workspace remains usable without browser storage. */ }
     }
 
     function record(event, detail) {
-      state.history.push({ event, role: secondReviewer ? 'second_reviewer' : 'extraction_reviewer', at: new Date().toISOString(), detail });
+      state.history.push({ event, role: role === 'editor' ? 'extraction_reviewer' : 'second_reviewer', at: new Date().toISOString(), detail });
       persist();
     }
 
     function announce(message) { byId('notice').textContent = message; }
 
-    function moveFocus(node) {
-      node.focus({ preventScroll: true });
-      node.scrollIntoView({ block: 'nearest' });
-    }
-
     function buildFields() {
       for (const field of fields) {
         const row = element('tr');
-        if (field === concentration) row.classList.add('mismatch');
-        const heading = element('th', field.name);
+        row.setAttribute('role', 'row');
+        const heading = element('th', field.label);
         heading.scope = 'row';
-        const source = element('td');
+        heading.setAttribute('role', 'rowheader');
+        const extracted = element('td', format(field, field.extracted));
+        extracted.dataset.label = 'Extracted';
+        const reference = element('td', format(field, field.source));
+        reference.dataset.label = 'Reference';
+        const reviewed = element('td');
+        reviewed.dataset.label = 'Reviewed';
+        const input = element('input', undefined, 'field-input');
+        input.id = `reviewed-${field.key}`;
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.maxLength = field.unit ? 14 : 80;
+        input.inputMode = field.unit ? 'decimal' : 'text';
+        input.setAttribute('aria-label', `${field.label}, reviewed${field.unit ? ' (%)' : ''}`);
+        input.setAttribute('aria-describedby', `difference-${field.key} error-${field.key}`);
+        input.addEventListener('input', () => {
+          showError(field, '');
+          announce('');
+          refreshControls();
+        });
+        const difference = element('p', 'Differs from reference', 'field-difference');
+        difference.id = `difference-${field.key}`;
+        difference.hidden = true;
+        const error = element('p', undefined, 'field-error');
+        error.id = `error-${field.key}`;
+        error.setAttribute('role', 'alert');
+        error.hidden = true;
+        reviewed.append(input, difference, error);
+        const linkCell = element('td');
+        linkCell.dataset.label = 'Source';
         const citation = element('button', `Line ${field.line}`, 'citation');
         citation.type = 'button';
-        citation.setAttribute('aria-label', `Open ${field.name.toLowerCase()} source, line ${field.line}`);
-        citation.addEventListener('click', () => openSource(field.line));
-        source.append(citation);
-        row.append(heading, element('td', format(field, field.extracted)), element('td', format(field, field.reference)), source);
+        citation.id = `cite-${field.line}`;
+        citation.setAttribute('aria-label', `View ${field.label.toLowerCase()} source, line ${field.line}`);
+        citation.setAttribute('aria-controls', `line-${field.line}`);
+        citation.addEventListener('click', () => {
+          activeField = field;
+          refreshSource();
+          byId(`line-${field.line}`).focus();
+        });
+        linkCell.append(citation);
+        for (const cell of [extracted, reference, reviewed, linkCell]) cell.setAttribute('role', 'cell');
+        row.append(heading, extracted, reference, reviewed, linkCell);
         byId('fields').append(row);
 
         const line = element('div', undefined, 'source-line');
         line.id = `line-${field.line}`;
         line.tabIndex = -1;
-        const label = element('dt');
-        label.append(element('span', field.line, 'line-number'), element('span', field.name));
-        line.append(label, element('dd', format(field, field.reference)));
+        const term = element('dt');
+        term.append(element('span', field.line, 'line-number'), element('span', field.label));
+        line.append(term, element('dd', format(field, field.source)));
         byId('source-lines').append(line);
       }
     }
 
-    const steps = {
-      source: { number: 1, title: 'Check the source', detail: 'The extracted concentration (8.0%) differs from the reference (3.0%). Check the original label.', button: 'Open source label' },
-      correct: { number: 2, title: 'Correct the concentration', detail: 'Enter your correction or copy the value from line 08. The source citation is saved with the correction.' },
-      send: { number: 2, title: 'Send for second review', detail: 'Your correction and source citation are saved. Send the record so another reviewer can check it.', button: 'Send to second review' },
-      handoff: { number: 3, title: 'Start second review', detail: 'Switch to the second reviewer to check the correction independently.', button: 'Start second review' },
-      verify: { number: 3, title: 'Verify the correction', detail: 'As the second reviewer, compare the proposed value with line 08. Approve a match or return the record with a note.' },
-      returned: { number: 1, title: 'Recheck the source', detail: 'The second reviewer returned this record. Open the source and review the note before resending.', button: 'Open source label' },
-      export: { number: 4, title: 'Export the reviewed record', detail: 'The second reviewer approved the correction. The export preserves the original value, the correction and its source.' },
-    };
-
-    function currentStep() {
-      if (state.stage === 'approved') return 'export';
-      if (state.stage === 'second') return secondReviewer ? 'verify' : 'handoff';
-      if (state.stage === 'extraction' && state.correction && !editingCorrection) return 'send';
-      if (seenConcentration) return 'correct';
-      return state.stage === 'returned' ? 'returned' : 'source';
+    function fieldValue(field) {
+      const text = inputFor(field).value.trim();
+      if (!field.unit) return text || null;
+      const normalized = text.replace(/\s*%$/, '').replace(',', '.');
+      const number = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized) ? Number(normalized) : NaN;
+      return Number.isFinite(number) && number >= 0 && number <= 100 ? number : null;
     }
 
-    function render() {
-      const current = currentStep();
-      const step = steps[current];
-      const workspace = byId('workspace');
-      const action = byId('action');
-      if (current === 'source' && workspace.previousElementSibling !== action) workspace.before(action);
-      if (current !== 'source' && workspace.nextElementSibling !== action) workspace.after(action);
-      const detail = state.stage === 'returned' ? `${step.detail} Return note: ${state.returnNote}` : step.detail;
-      byId('progress').textContent = `Step ${step.number} of 4`;
-      byId('action-heading').textContent = step.title;
-      byId('action-detail').textContent = detail;
-      byId('primary-action').hidden = !step.button;
-      byId('primary-action').textContent = step.button ?? '';
-      if (['source', 'returned', 'handoff'].includes(current)) byId('primary-action').setAttribute('aria-controls', 'source');
-      else byId('primary-action').removeAttribute('aria-controls');
-      byId('edit-correction').hidden = current !== 'send';
-      byId('cancel-edit').hidden = !editingCorrection;
-      byId('correction-form').hidden = current !== 'correct';
-      byId('verify-controls').hidden = current !== 'verify' || returning;
-      const matchesSource = state.value === concentration.reference;
-      const showProposal = ['send', 'handoff', 'verify'].includes(current);
-      byId('review-value').hidden = !showProposal;
-      byId('review-value').textContent = `Proposed ${format(concentration, state.value)} · Source ${format(concentration, concentration.reference)} (line 08)`;
-      const reviewNote = state.correction?.reason;
-      byId('review-note').hidden = !showProposal || !reviewNote || reviewNote === sourceOnlyReason;
-      byId('review-note').textContent = reviewNote ? `Reviewer note — ${reviewNote}` : '';
-      byId('review-warning').hidden = !showProposal || matchesSource;
-      byId('review-warning').textContent = current === 'verify'
-        ? 'The proposed value differs from the source. Return it for correction.'
-        : 'The proposed value differs from the source. You can send it for a second look.';
-      byId('approve').disabled = !matchesSource;
-      byId('return-form').hidden = !returning;
-      byId('export-controls').hidden = current !== 'export';
-      byId('approved-summary').hidden = current !== 'export';
-      byId('approved-value').textContent = format(concentration, state.value);
-      byId('source').hidden = selectedLine === null;
-      byId('workspace').dataset.sourceOpen = String(selectedLine !== null);
-      for (const field of fields) byId(`line-${field.line}`).dataset.active = String(field.line === selectedLine);
-      if (current !== 'export') closeFindings();
+    function draft() {
+      const values = Object.fromEntries(fields.map(field => [field.key, fieldValue(field)]));
+      const editorNote = byId('editor-note').value.trim();
+      const dirty = editorNote !== state.editorNote || fields.some(field => values[field.key] !== state.values[field.key]);
+      return { values, editorNote, dirty };
     }
 
-    function openSource(line) {
+    function showError(field, text) {
+      const error = byId(`error-${field.key}`);
+      error.hidden = !text;
+      error.textContent = text;
+      if (text) inputFor(field).setAttribute('aria-invalid', 'true');
+      else inputFor(field).removeAttribute('aria-invalid');
+    }
+
+    function validate(current) {
+      let firstInvalid = null;
+      for (const field of fields) {
+        if (current.values[field.key] !== null) continue;
+        showError(field, field.unit ? 'Enter a percentage from 0 to 100.' : 'Enter a reviewed value.');
+        firstInvalid ??= field;
+      }
+      if (firstInvalid) {
+        if (role !== 'editor') switchRole('editor');
+        inputFor(firstInvalid).focus();
+      }
+      return !firstInvalid;
+    }
+
+    function fillInputs() {
+      for (const field of fields) {
+        const value = state.values[field.key];
+        inputFor(field).value = field.unit ? percentFormat.format(value) : value;
+        showError(field, '');
+      }
+      byId('editor-note').value = state.editorNote;
+    }
+
+    function refreshSource() {
+      for (const field of fields) {
+        byId(`line-${field.line}`).dataset.active = String(field === activeField);
+      }
+      const copy = byId('use-source-value');
+      copy.hidden = role !== 'editor' || !activeField;
+      copy.textContent = activeField ? `Use ${format(activeField, activeField.source)} for ${activeField.label.toLowerCase()}` : '';
+    }
+
+    function refreshControls() {
+      const current = draft();
+      const editor = role === 'editor';
+      const decided = state.status === 'approved' || state.status === 'changes_requested';
+      byId('record-status').textContent = statuses[state.status];
+      byId('dirty-status').hidden = !current.dirty;
+      byId('fields-description').textContent = editor ? 'The extraction and reference values are preloaded. Edit any reviewed value or select a source line.' : 'Compare the reviewed values with the reference and source. The Editor role can revise the record.';
+      for (const field of fields) {
+        const value = current.values[field.key];
+        const different = value !== null && value !== field.source;
+        inputFor(field).readOnly = !editor;
+        inputFor(field).closest('tr').classList.toggle('mismatch', different);
+        byId(`difference-${field.key}`).hidden = !different;
+      }
+      byId('role-editor').setAttribute('aria-pressed', String(editor));
+      byId('role-reviewer').setAttribute('aria-pressed', String(!editor));
+      byId('editor-controls').hidden = !editor;
+      byId('reviewer-controls').hidden = editor;
+      byId('discard-edits').hidden = !current.dirty;
+      byId('send-review').disabled = !current.dirty && state.status === 'in_review';
+      byId('approve').disabled = current.dirty || state.status === 'approved';
+      byId('return-record').disabled = current.dirty || state.status === 'changes_requested';
+      byId('reviewer-hint').textContent = current.dirty
+        ? 'Save or discard the edits in Editor before recording a decision.'
+        : 'Compare the reviewed values with the source, then record your decision.';
+      const returnNote = byId('return-note');
+      returnNote.hidden = state.status !== 'changes_requested';
+      returnNote.textContent = state.decisionNote ? `Changes requested — ${state.decisionNote}` : 'Changes requested by the second reviewer.';
+      byId('saved-editor-note').hidden = !state.editorNote;
+      byId('saved-editor-note').textContent = `Editor note — ${state.editorNote}`;
+      byId('reviewer-note').placeholder = decided ? state.decisionNote : '';
+      refreshSource();
+    }
+
+    function refreshHistory() {
+      const history = byId('history');
+      history.replaceChildren(...state.history.slice().reverse().map(item => {
+        const entry = element('li');
+        const label = item.role === 'second_reviewer' ? 'Second reviewer' : 'Editor';
+        entry.append(element('strong', item.event), element('p', `${label} · ${item.detail}`));
+        return entry;
+      }));
+      history.hidden = !state.history.length;
+      byId('empty-history').hidden = !!state.history.length;
+    }
+
+    function switchRole(next) {
+      role = next;
       announce('');
-      selectedLine = line;
-      if (!seenConcentration && line === concentration.line && state.stage === 'returned') {
-        byId('corrected').value = percentFormat.format(state.value);
+      refreshControls();
+    }
+
+    function saveEdits(send) {
+      if (role !== 'editor') return;
+      const current = draft();
+      if (!validate(current)) return;
+      if (current.dirty) {
+        const changes = fields.filter(field => current.values[field.key] !== state.values[field.key]);
+        const detail = changes.map(field => `${field.label} changed from ${format(field, state.values[field.key])} to ${format(field, current.values[field.key])}.`);
+        if (current.editorNote !== state.editorNote) detail.push('Editor note updated.');
+        state.values = current.values;
+        state.editorNote = current.editorNote;
+        state.status = 'draft';
+        state.decisionNote = '';
+        state.approvedAt = null;
+        record('Edits saved', detail.join(' '));
       }
-      if (line === concentration.line) seenConcentration = true;
-      render();
-      moveFocus(byId(`line-${line}`));
-    }
-
-    function resetEvidence() {
-      selectedLine = null;
-      seenConcentration = false;
-    }
-
-    function advance() {
-      const current = currentStep();
-      if (current === 'send') {
-        state.stage = 'second';
-        record('Sent for second review', 'Correction and source citation sent to the second reviewer.');
-        render();
-        moveFocus(byId('primary-action'));
-        return;
+      if (send && state.status !== 'in_review') {
+        state.status = 'in_review';
+        state.decisionNote = '';
+        state.approvedAt = null;
+        record('Sent for review', 'The record is ready for the second reviewer.');
       }
-      if (current === 'handoff') {
-        secondReviewer = true;
-        openSource(concentration.line);
-        return;
-      }
-      openSource(concentration.line);
+      announce(send ? 'Sent for second review.' : current.dirty ? 'Edits saved.' : 'No unsaved edits.');
+      refreshControls();
+      refreshHistory();
     }
 
-    function editCorrection() {
-      editingCorrection = true;
-      selectedLine = concentration.line;
-      seenConcentration = true;
-      byId('corrected').value = percentFormat.format(state.value);
-      byId('reason').value = state.correction.reason === sourceOnlyReason ? '' : state.correction.reason;
-      render();
-      moveFocus(byId('corrected'));
+    function decide(status) {
+      if (role !== 'reviewer' || draft().dirty || state.status === status) return;
+      const approve = status === 'approved';
+      state.status = status;
+      state.decisionNote = byId('reviewer-note').value.trim();
+      state.approvedAt = approve ? new Date().toISOString() : null;
+      record(approve ? 'Record approved' : 'Changes requested', state.decisionNote || 'No decision note added.');
+      byId('reviewer-note').value = '';
+      announce(approve ? 'Record approved.' : 'Changes requested. Open Editor to revise the record.');
+      refreshControls();
+      refreshHistory();
     }
 
-    function setError(control, id, message) {
-      byId(id).hidden = !message;
-      byId(id).textContent = message;
-      if (message) control.setAttribute('aria-invalid', 'true');
-      else control.removeAttribute('aria-invalid');
-    }
-
-    function saveCorrection(event) {
-      event.preventDefault();
-      if (currentStep() !== 'correct') return;
-      const input = byId('corrected');
-      const numberText = input.value.trim().replace(/\s*%$/, '').replace(',', '.');
-      const value = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(numberText) ? Number(numberText) : NaN;
-      const valueError = validPercent(value) ? '' : 'Enter a percentage from 0 to 100.';
-      setError(input, 'value-error', valueError);
-      if (valueError) { input.focus(); return; }
-      const reason = byId('reason').value.trim() || sourceOnlyReason;
-      const returned = state.stage === 'returned';
-      state.correction = { from: concentration.extracted, to: value, reason, source_line: concentration.line };
-      state.value = value;
-      state.stage = 'extraction';
-      state.returnNote = '';
-      editingCorrection = false;
-      record(returned ? 'Correction rechecked' : 'Correction proposed', `${format(concentration, value)}. ${reason}`);
-      byId('correction-form').reset();
-      render();
-      moveFocus(byId('primary-action'));
-    }
-
-    function approve() {
-      if (currentStep() !== 'verify' || returning || state.value !== concentration.reference) return;
-      state.stage = 'approved';
-      state.approvedAt = new Date().toISOString();
-      record('Approved by second reviewer', 'Verified the corrected concentration against source page 1, line 08.');
-      render();
-      moveFocus(byId('action-heading'));
-    }
-
-    function startReturn() {
-      if (currentStep() !== 'verify') return;
-      returning = true;
-      byId('return-form').reset();
-      setError(byId('return-note'), 'return-error', '');
-      render();
-      moveFocus(byId('return-note'));
-    }
-
-    function returnRecord(event) {
-      event.preventDefault();
-      if (!returning || currentStep() !== 'verify') return;
-      const input = byId('return-note');
-      const reason = input.value.trim();
-      const error = reason ? '' : 'Enter a note for the first reviewer.';
-      setError(input, 'return-error', error);
-      if (error) { input.focus(); return; }
-      state.stage = 'returned';
-      state.returnNote = reason;
-      record('Returned to extraction review', reason);
-      returning = false;
-      secondReviewer = false;
-      resetEvidence();
-      render();
-      moveFocus(byId('primary-action'));
-    }
-
-    function reviewedData() {
+    function snapshot() {
+      const current = draft();
+      if (!validate(current)) return null;
+      const corrections = fields.filter(field => current.values[field.key] !== field.extracted).map(field => ({
+        field: field.key, from: field.extracted, to: current.values[field.key],
+        reason: current.editorNote || `Source cited: page 1, line ${field.line}.`, source_line: field.line,
+      }));
+      const concentrationCorrection = corrections.find(item => item.field === 'concentration_percent');
       return {
-        schema_version: 'demo-1.0', record_id: recordId, product_name: 'Asterline 24',
-        data_classification: 'synthetic demonstration', status: state.stage, approved_at: state.approvedAt,
+        schema_version: 'demo-1.0', record_id: recordId, product_name: 'Asterline 24', data_classification: 'synthetic demonstration',
+        status: current.dirty ? 'draft' : state.status, approved_at: current.dirty ? null : state.approvedAt,
+        has_unsaved_edits: current.dirty, editor_note: current.editorNote, decision_note: current.dirty ? '' : state.decisionNote,
         source_document: { id: documentId, revision: '04' }, reference_dataset: 'synthetic-register-017',
         fields: fields.map(field => ({
-          field: field.key, extracted_value: field.extracted, reference_value: field.reference,
-          reviewed_value: field === concentration ? state.value : field.extracted,
-          ...(field.unit ? { unit: 'percent' } : {}),
-          provenance: { document_id: documentId, page: 1, line: field.line, source_text: `${field.name}: ${format(field, field.reference)}` },
+          field: field.key, extracted_value: field.extracted, reference_value: field.source, reviewed_value: current.values[field.key],
+          ...(field.unit ? { unit: field.unit } : {}),
+          provenance: { document_id: documentId, page: 1, line: field.line, source_text: `${field.label}: ${format(field, field.source)}` },
         })),
-        correction: state.correction, review_history: state.history,
+        correction: concentrationCorrection || null, corrections, review_history: state.history.slice(),
       };
     }
 
-    function findings() {
-      return [
-        'Four fields compared with the sample reference. One discrepancy found and resolved.',
-        `Concentration changed from ${format(concentration, concentration.extracted)} to ${format(concentration, state.value)}. Evidence: source page 1, line 08.`,
-        `Correction reason: ${state.correction.reason}`,
-        'A second reviewer verified the source and approved the corrected record.',
-      ];
-    }
-
-    function closeFindings() {
-      byId('findings-preview').hidden = true;
-      byId('preview-findings').setAttribute('aria-expanded', 'false');
-      byId('preview-findings').textContent = 'Preview findings';
-    }
-
-    function toggleFindings() {
-      if (state.stage !== 'approved') return;
-      const preview = byId('findings-preview');
-      if (!preview.hidden) { closeFindings(); return; }
-      byId('findings-list').replaceChildren(...findings().map(text => element('li', text)));
-      preview.hidden = false;
-      byId('preview-findings').setAttribute('aria-expanded', 'true');
-      byId('preview-findings').textContent = 'Hide findings';
-      moveFocus(byId('findings-heading'));
-    }
-
-    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-
-    function findingsFile() {
-      const items = findings().map(text => `<li>${escapeHTML(text)}</li>`).join('');
-      const events = state.history.map(item => `<tr><td>${escapeHTML(item.at)}</td><td>${escapeHTML(item.event)}</td><td>${escapeHTML(item.detail)}</td></tr>`).join('');
-      return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Findings Report | ${recordId}</title><style>body{margin:36px auto;padding:0 18px;max-width:760px;color:#111;background:#fff;font:16px/1.5 system-ui,sans-serif}h1{line-height:1.15}li{margin:.5em 0;overflow-wrap:anywhere}table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:.875rem}th,td{padding:.55em;border-bottom:1px solid #ccc;vertical-align:top;overflow-wrap:anywhere}</style><main><h1>Findings Report</h1><p>Asterline 24 · ${recordId} · Fictional label</p><ul>${items}</ul><h2>Review history</h2><table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Action</th><th scope="col">Detail</th></tr></thead><tbody>${events}</tbody></table></main></html>`;
+    function findingsSection(data) {
+      const section = element('section');
+      section.append(element('p', `${data.product_name} · ${data.record_id} · ${statuses[data.status]}${data.has_unsaved_edits ? ' (includes unsaved edits)' : ''}`));
+      const differences = fields.filter((field, index) => data.fields[index].reviewed_value !== field.source);
+      section.append(element('h3', 'Differences from reference'));
+      if (differences.length) {
+        const list = element('ul');
+        for (const field of differences) {
+          const value = data.fields.find(item => item.field === field.key).reviewed_value;
+          list.append(element('li', `${field.label}: reviewed ${format(field, value)}, reference ${format(field, field.source)} (line ${field.line}).`));
+        }
+        section.append(list);
+      } else {
+        section.append(element('p', 'All reviewed fields match the reference.'));
+      }
+      if (data.corrections.length) {
+        section.append(element('h3', 'Edits to extracted values'));
+        const list = element('ul');
+        for (const correction of data.corrections) {
+          const field = fields.find(item => item.key === correction.field);
+          list.append(element('li', `${field.label}: ${format(field, correction.from)} → ${format(field, correction.to)} (line ${field.line}).`));
+        }
+        section.append(list);
+      }
+      if (data.editor_note) section.append(element('p', `Editor note — ${data.editor_note}`));
+      if (data.decision_note) section.append(element('p', `Decision note — ${data.decision_note}`));
+      return section;
     }
 
     function download(content, type, filename) {
@@ -716,57 +768,62 @@ textarea { resize: vertical; }
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
-    byId('primary-action').addEventListener('click', advance);
-    byId('edit-correction').addEventListener('click', editCorrection);
-    byId('cancel-edit').addEventListener('click', () => {
-      editingCorrection = false;
-      setError(byId('corrected'), 'value-error', '');
-      render();
-      moveFocus(byId('edit-correction'));
+    byId('record-form').addEventListener('submit', event => { event.preventDefault(); saveEdits(false); });
+    byId('send-review').addEventListener('click', () => saveEdits(true));
+    byId('discard-edits').addEventListener('click', () => {
+      fillInputs();
+      refreshControls();
+      announce('Unsaved edits discarded.');
+      byId('save-edits').focus();
     });
-    byId('correction-form').addEventListener('submit', saveCorrection);
-    byId('corrected').addEventListener('input', () => setError(byId('corrected'), 'value-error', ''));
+    byId('role-editor').addEventListener('click', () => switchRole('editor'));
+    byId('role-reviewer').addEventListener('click', () => switchRole('reviewer'));
+    byId('editor-note').addEventListener('input', refreshControls);
+    byId('approve').addEventListener('click', () => decide('approved'));
+    byId('return-record').addEventListener('click', () => decide('changes_requested'));
     byId('use-source-value').addEventListener('click', () => {
-      byId('corrected').value = percentFormat.format(concentration.reference);
-      setError(byId('corrected'), 'value-error', '');
-      selectedLine = concentration.line;
-      render();
-      moveFocus(byId('corrected'));
+      if (!activeField || role !== 'editor') return;
+      const input = inputFor(activeField);
+      input.value = activeField.unit ? percentFormat.format(activeField.source) : activeField.source;
+      input.dispatchEvent(new Event('input'));
+      input.focus();
     });
-    byId('approve').addEventListener('click', approve);
-    byId('return-record').addEventListener('click', startReturn);
-    byId('return-form').addEventListener('submit', returnRecord);
-    byId('return-note').addEventListener('input', () => setError(byId('return-note'), 'return-error', ''));
-    byId('cancel-return').addEventListener('click', () => {
-      returning = false;
-      render();
-      moveFocus(byId('return-record'));
+    byId('preview-findings').addEventListener('click', () => {
+      reportData = snapshot();
+      if (!reportData) return;
+      byId('findings-content').replaceChildren(findingsSection(reportData));
+      byId('findings-dialog').showModal();
+      byId('findings-heading').focus();
     });
-    byId('preview-findings').addEventListener('click', toggleFindings);
-    byId('download-json').addEventListener('click', () => {
-      if (state.stage === 'approved') download(JSON.stringify(reviewedData(), null, 2) + '\n', 'application/json', 'LR-017-reviewed-record.json');
-    });
+    byId('findings-dialog').addEventListener('close', () => byId('preview-findings').focus());
     byId('download-findings').addEventListener('click', () => {
-      if (state.stage === 'approved') download(findingsFile(), 'text/html', 'LR-017-findings-report.html');
+      if (!reportData) return;
+      const content = findingsSection(reportData).outerHTML;
+      download(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Findings report | ${recordId}</title><style>body{margin:2rem auto;padding:0 1rem;max-width:46rem;color:#111;background:#fff;font:16px/1.55 system-ui,sans-serif}section{overflow-wrap:anywhere}</style><main><h1>Findings report</h1>${content}<p>Fictional label · Lacchi Software</p></main></html>`, 'text/html', `${recordId}-findings-report.html`);
+    });
+    byId('download-json').addEventListener('click', () => {
+      const data = snapshot();
+      if (data) download(JSON.stringify(data, null, 2) + '\n', 'application/json', `${recordId}-reviewed-record.json`);
     });
     byId('reset').addEventListener('click', () => byId('reset-dialog').showModal());
     byId('confirm-reset').addEventListener('click', () => {
       state = initialState();
-      secondReviewer = false;
-      returning = false;
-      editingCorrection = false;
-      resetEvidence();
-      byId('correction-form').reset();
-      setError(byId('corrected'), 'value-error', '');
-      byId('reset-dialog').close();
+      role = 'editor';
+      activeField = null;
+      byId('reviewer-note').value = '';
       persist();
-      render();
-      announce('Demo restarted.');
-      moveFocus(byId('primary-action'));
+      fillInputs();
+      refreshControls();
+      refreshHistory();
+      byId('reset-dialog').close();
+      announce('Sample reset.');
+      byId('reset').focus();
     });
 
     buildFields();
-    render();
+    fillInputs();
+    refreshControls();
+    refreshHistory();
   </script>
 </body>
 </html>
