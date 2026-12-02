@@ -152,13 +152,15 @@ main.shell { padding-block: 39px 58px; }
 .action:has(+ .workspace) { margin: 0 0 18px; }
 .instruction { min-width: 0; }
 .instruction h3 { font-size: 1.1rem; }
-.instruction p { margin-top: 4px; max-width: 61ch; color: var(--muted); font-size: .94rem; }
+.instruction p { margin-top: 4px; max-width: 61ch; color: var(--muted); font-size: .94rem; overflow-wrap: anywhere; }
+#review-value { margin-top: 9px; color: var(--ink); font-weight: 650; }
+#review-warning { padding-inline-start: 9px; border-inline-start: 2px solid var(--ink); color: var(--ink); }
 .controls { min-width: 0; align-self: center; }
 .controls:has(.review-form:not([hidden])) { width: min(360px, 42vw); }
 .review-form > label { display: block; font-weight: 650; font-size: .91rem; }
 .review-form > label:not(:first-child) { margin-top: 10px; }
-.check { display: flex; align-items: flex-start; gap: 9px; margin-block: 5px 11px; }
-.check input { flex: 0 0 auto; margin: 4px 0 0; width: 17px; height: 17px; }
+.value-input { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.optional { color: var(--muted); font-weight: 400; }
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; }
 .field-error { margin-block: 4px 8px; font-size: .87rem; font-weight: 700; }
 .notice { margin-top: 11px; color: var(--muted); font-size: .89rem; }
@@ -229,7 +231,7 @@ main.shell { padding-block: 39px 58px; }
 }
 .button:active:not(:disabled) { transform: translateY(1px); }
 
-input:not([type="checkbox"]), textarea {
+input, textarea {
   display: block;
   width: 100%;
   min-height: 44px;
@@ -240,9 +242,7 @@ input:not([type="checkbox"]), textarea {
   background: var(--paper);
   color: var(--ink);
 }
-input::placeholder, textarea::placeholder { color: var(--muted); }
 textarea { resize: vertical; }
-input[type="checkbox"] { accent-color: var(--ink); }
 [aria-invalid="true"] { border: 2px solid var(--ink) !important; }
 
 @media (max-width: 680px) {
@@ -254,7 +254,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
   .source { margin-top: 16px; padding: 14px 0 0; border-inline-start: 0; border-top: 1px solid var(--rule); }
   .action { margin-top: 17px; grid-template-columns: minmax(0, 1fr); }
   .controls:has(.review-form:not([hidden])) { width: 100%; }
-  .controls > .button { width: 100%; }
+  #primary-action:only-child, #primary-action:has(+ [hidden]) { width: 100%; }
   .field-table { font-size: .86rem; }
   .field-table :is(th, td) { padding-inline: 5px; }
   .field-table :is(th, td):first-child { padding-inline-start: 5px; }
@@ -269,6 +269,8 @@ input[type="checkbox"] { accent-color: var(--ink); }
   .field-table thead th:nth-child(2) { width: 22%; }
   .field-table thead th:nth-child(3) { width: 25%; }
   .field-table thead th:not(:first-child) { padding-inline: 3px; }
+  .field-table .citation { white-space: nowrap; }
+  .field-table tbody td:last-child { padding-inline: 3px; }
   .approval-summary { column-gap: 8px; }
   .record-header { column-gap: 7px; }
   .record-header .step { font-size: .79rem; }
@@ -320,23 +322,33 @@ input[type="checkbox"] { accent-color: var(--ink); }
       <section class="action" id="action" aria-labelledby="action-heading">
         <div class="instruction">
           <h3 id="action-heading" tabindex="-1">Check the source</h3>
-          <p id="action-detail">The extracted concentration is 8.0%. The reference says 3.0%. Open the original label to see which is right.</p>
+          <p id="action-detail">The extracted concentration (8.0%) differs from the reference (3.0%). Check the original label.</p>
+          <p id="review-value" hidden></p>
+          <p id="review-note" hidden></p>
+          <p id="review-warning" hidden></p>
         </div>
         <div class="controls">
-          <button type="button" class="button primary" id="primary-action" aria-controls="source">Open source label</button>
+          <div class="button-row">
+            <button type="button" class="button primary" id="primary-action" aria-controls="source">Open source label</button>
+            <button type="button" class="button-link" id="edit-correction" hidden>Edit correction</button>
+          </div>
 
           <form class="review-form" id="correction-form" novalidate hidden>
             <label for="corrected">Corrected value (%)</label>
-            <input id="corrected" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="value-error">
+            <div class="value-input">
+              <input id="corrected" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="value-error">
+              <button type="button" class="button" id="use-source-value">Use 3.0% from source</button>
+            </div>
             <p id="value-error" class="field-error" role="alert" hidden></p>
-            <label for="reason">Reason for correction</label>
-            <textarea id="reason" rows="2" maxlength="240" aria-describedby="reason-error" placeholder="For example, I checked page 1, line 08."></textarea>
-            <p id="reason-error" class="field-error" role="alert" hidden></p>
-            <button type="submit" class="button primary" id="save-correction">Save correction</button>
+            <label for="reason">Review note <span class="optional">(optional)</span></label>
+            <textarea id="reason" rows="2" maxlength="240"></textarea>
+            <div class="button-row">
+              <button type="submit" class="button primary" id="save-correction">Save correction</button>
+              <button type="button" class="button-link" id="cancel-edit" hidden>Cancel edit</button>
+            </div>
           </form>
 
           <div id="verify-controls" hidden>
-            <label class="check"><input type="checkbox" id="verified"> I checked the corrected value against source line 08.</label>
             <div class="button-row">
               <button type="button" class="button primary" id="approve" disabled>Approve record</button>
               <button type="button" class="button-link" id="return-record">Return for correction</button>
@@ -398,8 +410,11 @@ input[type="checkbox"] { accent-color: var(--ink); }
     const recordId = 'LR-017';
     const documentId = 'asterline-24-label';
     const storageKey = 'lacchi-label-review-synthetic-v1';
+    const sourceOnlyReason = 'Source cited: page 1, line 08.';
     const byId = id => document.getElementById(id);
-    const format = (field, value) => field.unit ? `${Number(value).toFixed(1)}%` : value;
+    const percentFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 12, useGrouping: false });
+    const format = (field, value) => field.unit ? `${percentFormat.format(value)}%` : value;
+    const validPercent = value => Number.isFinite(value) && value >= 0 && value <= 100;
 
     function element(tag, text, className) {
       const node = document.createElement(tag);
@@ -416,7 +431,8 @@ input[type="checkbox"] { accent-color: var(--ink); }
       try {
         const saved = JSON.parse(localStorage.getItem(storageKey));
         const validStage = ['extraction', 'second', 'returned', 'approved'].includes(saved?.stage);
-        const hasCorrection = saved?.correction && saved.value === concentration.reference && typeof saved.correction.reason === 'string';
+        const hasCorrection = saved?.correction && validPercent(saved.value) && typeof saved.correction.reason === 'string'
+          && (saved.stage !== 'approved' || saved.value === concentration.reference);
         if (validStage && Array.isArray(saved.history) && (hasCorrection || (saved.stage === 'extraction' && saved.value === concentration.extracted))) return saved;
       } catch {
         // The review is usable when local browser storage is unavailable.
@@ -429,6 +445,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
     let selectedLine = null;
     let seenConcentration = false;
     let returning = false;
+    let editingCorrection = false;
 
     function persist() {
       try { localStorage.setItem(storageKey, JSON.stringify(state)); }
@@ -473,23 +490,19 @@ input[type="checkbox"] { accent-color: var(--ink); }
     }
 
     const steps = {
-      source: { number: 1, title: 'Check the source', detail: 'The extracted concentration is 8.0%. The reference says 3.0%. Open the original label to see which is right.', button: 'Open source label' },
-      correct: { number: 2, title: 'Correct the concentration', detail: 'The original label shows 3.0% on line 08. Enter that value and note where you found it.' },
+      source: { number: 1, title: 'Check the source', detail: 'The extracted concentration (8.0%) differs from the reference (3.0%). Check the original label.', button: 'Open source label' },
+      correct: { number: 2, title: 'Correct the concentration', detail: 'Enter your correction or copy the value from line 08. The source citation is saved with the correction.' },
       send: { number: 2, title: 'Send for second review', detail: 'Your correction and source citation are saved. Send the record so another reviewer can check it.', button: 'Send to second review' },
       handoff: { number: 3, title: 'Start second review', detail: 'Switch to the second reviewer to check the correction independently.', button: 'Start second review' },
-      recheck: { number: 3, title: 'Verify the correction', detail: 'As the second reviewer, check whether the corrected 3.0% matches the original label.', button: 'Check the source again' },
-      verify: { number: 3, title: 'Confirm and approve', detail: 'Compare the corrected value with line 08. Confirm the match, or return the record with a reason.' },
+      verify: { number: 3, title: 'Verify the correction', detail: 'As the second reviewer, compare the proposed value with line 08. Approve a match or return the record with a note.' },
       returned: { number: 1, title: 'Recheck the source', detail: 'The second reviewer returned this record. Open the source and review the note before resending.', button: 'Open source label' },
       export: { number: 4, title: 'Export the reviewed record', detail: 'The second reviewer approved the correction. The export preserves the original value, the correction and its source.' },
     };
 
     function currentStep() {
       if (state.stage === 'approved') return 'export';
-      if (state.stage === 'second') {
-        if (!secondReviewer) return 'handoff';
-        return seenConcentration ? 'verify' : 'recheck';
-      }
-      if (state.stage === 'extraction' && state.correction) return 'send';
+      if (state.stage === 'second') return secondReviewer ? 'verify' : 'handoff';
+      if (state.stage === 'extraction' && state.correction && !editingCorrection) return 'send';
       if (seenConcentration) return 'correct';
       return state.stage === 'returned' ? 'returned' : 'source';
     }
@@ -507,11 +520,24 @@ input[type="checkbox"] { accent-color: var(--ink); }
       byId('action-detail').textContent = detail;
       byId('primary-action').hidden = !step.button;
       byId('primary-action').textContent = step.button ?? '';
-      if (current === 'source' || current === 'returned' || current === 'recheck') byId('primary-action').setAttribute('aria-controls', 'source');
+      if (['source', 'returned', 'handoff'].includes(current)) byId('primary-action').setAttribute('aria-controls', 'source');
       else byId('primary-action').removeAttribute('aria-controls');
+      byId('edit-correction').hidden = current !== 'send';
+      byId('cancel-edit').hidden = !editingCorrection;
       byId('correction-form').hidden = current !== 'correct';
       byId('verify-controls').hidden = current !== 'verify' || returning;
-      byId('approve').disabled = !seenConcentration || !byId('verified').checked;
+      const matchesSource = state.value === concentration.reference;
+      const showProposal = ['send', 'handoff', 'verify'].includes(current);
+      byId('review-value').hidden = !showProposal;
+      byId('review-value').textContent = `Proposed ${format(concentration, state.value)} · Source ${format(concentration, concentration.reference)} (line 08)`;
+      const reviewNote = state.correction?.reason;
+      byId('review-note').hidden = !showProposal || !reviewNote || reviewNote === sourceOnlyReason;
+      byId('review-note').textContent = reviewNote ? `Reviewer note — ${reviewNote}` : '';
+      byId('review-warning').hidden = !showProposal || matchesSource;
+      byId('review-warning').textContent = current === 'verify'
+        ? 'The proposed value differs from the source. Return it for correction.'
+        : 'The proposed value differs from the source. You can send it for a second look.';
+      byId('approve').disabled = !matchesSource;
       byId('return-form').hidden = !returning;
       byId('export-controls').hidden = current !== 'export';
       byId('approved-summary').hidden = current !== 'export';
@@ -523,10 +549,12 @@ input[type="checkbox"] { accent-color: var(--ink); }
     }
 
     function openSource(line) {
+      announce('');
       selectedLine = line;
-      const alreadySeen = seenConcentration;
+      if (!seenConcentration && line === concentration.line && state.stage === 'returned') {
+        byId('corrected').value = percentFormat.format(state.value);
+      }
       if (line === concentration.line) seenConcentration = true;
-      if (!alreadySeen && seenConcentration && state.stage === 'returned') byId('corrected').value = format(concentration, state.value).replace('%', '');
       render();
       moveFocus(byId(`line-${line}`));
     }
@@ -534,7 +562,6 @@ input[type="checkbox"] { accent-color: var(--ink); }
     function resetEvidence() {
       selectedLine = null;
       seenConcentration = false;
-      byId('verified').checked = false;
     }
 
     function advance() {
@@ -548,12 +575,20 @@ input[type="checkbox"] { accent-color: var(--ink); }
       }
       if (current === 'handoff') {
         secondReviewer = true;
-        resetEvidence();
-        render();
-        moveFocus(byId('primary-action'));
+        openSource(concentration.line);
         return;
       }
       openSource(concentration.line);
+    }
+
+    function editCorrection() {
+      editingCorrection = true;
+      selectedLine = concentration.line;
+      seenConcentration = true;
+      byId('corrected').value = percentFormat.format(state.value);
+      byId('reason').value = state.correction.reason === sourceOnlyReason ? '' : state.correction.reason;
+      render();
+      moveFocus(byId('corrected'));
     }
 
     function setError(control, id, message) {
@@ -567,33 +602,26 @@ input[type="checkbox"] { accent-color: var(--ink); }
       event.preventDefault();
       if (currentStep() !== 'correct') return;
       const input = byId('corrected');
-      const reasonInput = byId('reason');
-      const numberText = input.value.trim();
-      const value = Number(numberText);
-      const reason = reasonInput.value.trim();
-      let valueError = '';
-      if (!/^\d+(?:\.\d+)?$/.test(numberText) || !Number.isFinite(value) || value > 100) valueError = 'Enter a number from 0 to 100.';
-      else if (value !== concentration.reference) valueError = 'The value must match line 08 of the source label.';
-      const reasonError = reason.length < 8 ? 'Enter a short reason of at least eight characters.' : '';
+      const numberText = input.value.trim().replace(/\s*%$/, '').replace(',', '.');
+      const value = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(numberText) ? Number(numberText) : NaN;
+      const valueError = validPercent(value) ? '' : 'Enter a percentage from 0 to 100.';
       setError(input, 'value-error', valueError);
-      setError(reasonInput, 'reason-error', reasonError);
-      if (valueError || reasonError) {
-        (valueError ? input : reasonInput).focus();
-        return;
-      }
+      if (valueError) { input.focus(); return; }
+      const reason = byId('reason').value.trim() || sourceOnlyReason;
       const returned = state.stage === 'returned';
       state.correction = { from: concentration.extracted, to: value, reason, source_line: concentration.line };
       state.value = value;
       state.stage = 'extraction';
       state.returnNote = '';
-      record(returned ? 'Correction rechecked' : 'Concentration corrected', reason);
+      editingCorrection = false;
+      record(returned ? 'Correction rechecked' : 'Correction proposed', `${format(concentration, value)}. ${reason}`);
       byId('correction-form').reset();
       render();
       moveFocus(byId('primary-action'));
     }
 
     function approve() {
-      if (currentStep() !== 'verify' || returning || !byId('verified').checked) return;
+      if (currentStep() !== 'verify' || returning || state.value !== concentration.reference) return;
       state.stage = 'approved';
       state.approvedAt = new Date().toISOString();
       record('Approved by second reviewer', 'Verified the corrected concentration against source page 1, line 08.');
@@ -615,7 +643,7 @@ input[type="checkbox"] { accent-color: var(--ink); }
       if (!returning || currentStep() !== 'verify') return;
       const input = byId('return-note');
       const reason = input.value.trim();
-      const error = reason.length < 8 ? 'Enter a short reason of at least eight characters.' : '';
+      const error = reason ? '' : 'Enter a note for the first reviewer.';
       setError(input, 'return-error', error);
       if (error) { input.focus(); return; }
       state.stage = 'returned';
@@ -689,11 +717,26 @@ input[type="checkbox"] { accent-color: var(--ink); }
     }
 
     byId('primary-action').addEventListener('click', advance);
+    byId('edit-correction').addEventListener('click', editCorrection);
+    byId('cancel-edit').addEventListener('click', () => {
+      editingCorrection = false;
+      setError(byId('corrected'), 'value-error', '');
+      render();
+      moveFocus(byId('edit-correction'));
+    });
     byId('correction-form').addEventListener('submit', saveCorrection);
-    byId('verified').addEventListener('change', render);
+    byId('corrected').addEventListener('input', () => setError(byId('corrected'), 'value-error', ''));
+    byId('use-source-value').addEventListener('click', () => {
+      byId('corrected').value = percentFormat.format(concentration.reference);
+      setError(byId('corrected'), 'value-error', '');
+      selectedLine = concentration.line;
+      render();
+      moveFocus(byId('corrected'));
+    });
     byId('approve').addEventListener('click', approve);
     byId('return-record').addEventListener('click', startReturn);
     byId('return-form').addEventListener('submit', returnRecord);
+    byId('return-note').addEventListener('input', () => setError(byId('return-note'), 'return-error', ''));
     byId('cancel-return').addEventListener('click', () => {
       returning = false;
       render();
@@ -711,10 +754,10 @@ input[type="checkbox"] { accent-color: var(--ink); }
       state = initialState();
       secondReviewer = false;
       returning = false;
+      editingCorrection = false;
       resetEvidence();
       byId('correction-form').reset();
       setError(byId('corrected'), 'value-error', '');
-      setError(byId('reason'), 'reason-error', '');
       byId('reset-dialog').close();
       persist();
       render();
