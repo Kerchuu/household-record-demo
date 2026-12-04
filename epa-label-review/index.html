@@ -547,71 +547,62 @@ main.shell { padding-block: 34px 58px; }
   font-weight: 700;
 }
 
-.code-welcome,
 .code-walkthrough {
-  max-height: calc(100dvh - 28px);
-  padding: 0;
-  overscroll-behavior-y: contain;
-  border: 1px solid #111;
-  border-radius: 9px;
-  color: #111;
-  background: #fff;
+  max-width: 1020px;
+  margin-inline: auto;
 }
 
-.code-welcome { width: min(calc(100% - 28px), 490px); }
-.code-walkthrough { width: min(calc(100% - 28px), 790px); }
-.code-welcome::backdrop, .code-walkthrough::backdrop { background: rgb(0 0 0 / .61); }
-
-.code-welcome :is(button, a, [tabindex]):focus-visible,
-.code-walkthrough :is(button, a, [tabindex]):focus-visible {
-  outline: 2px solid #111;
-  outline-offset: 3px;
+.code-walkthrough .code-nav {
+  display: flex;
+  align-items: center;
+  margin-bottom: clamp(14px, 2.5vw, 24px);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
 }
 
-.code-welcome h2, .code-walkthrough h2 {
-  font-size: clamp(1.45rem, 4vw, 2rem);
-  line-height: 1.13;
-  letter-spacing: -.029em;
+.code-walkthrough .code-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+
+.code-walkthrough .code-walkthrough-body { overflow-wrap: anywhere; }
+
+.code-walkthrough .code-page-heading { margin-bottom: clamp(20px, 3.4vw, 34px); }
+
+.code-walkthrough .code-page-heading h1 {
+  font-size: clamp(2rem, 5vw, 3.46rem);
+  line-height: 1.09;
+  letter-spacing: -.035em;
   text-wrap: balance;
 }
 
-.code-welcome-body, .code-walkthrough-body {
-  padding: clamp(15px, 4vw, 27px);
-  overflow-wrap: anywhere;
-}
-
-.code-welcome p, .code-walkthrough .code-intro {
-  max-width: 63ch;
+.code-walkthrough .code-intro {
+  max-width: 66ch;
   margin-top: 9px;
-  color: #484848;
+  color: var(--muted);
 }
 
-.code-welcome .button-row {
-  margin-top: 20px;
-  padding-top: 15px;
-  border-top: 1px solid #ddd;
-}
-
-.code-walkthrough .code-dialog-header {
-  display: flex;
-  flex-wrap: wrap;
+.tracker-hero #tour-code-hero {
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 17px;
+  min-height: 44px;
+  font-size: .89rem;
+  font-weight: 650;
 }
-
-.code-walkthrough .code-dialog-header h2 { min-width: 0; }
 
 .code-walkthrough .code-topics {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-top: 19px;
+  max-width: 100%;
   padding: 5px;
-  border: 1px solid #d3d3d3;
-  border-radius: 7px;
-  background: #f3f3f3;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
 }
 
 .code-walkthrough .code-topics button {
@@ -621,7 +612,7 @@ main.shell { padding-block: 34px 58px; }
   justify-content: center;
   min-height: 44px;
   max-width: 100%;
-  padding: 6px 10px;
+  padding: 6px clamp(11px, 2.5vw, 24px);
   border: 1px solid transparent;
   border-radius: 4px;
   color: #111;
@@ -647,34 +638,35 @@ main.shell { padding-block: 34px 58px; }
 
 .code-walkthrough .code-columns {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
   align-items: start;
-  gap: 16px clamp(16px, 3vw, 29px);
-  margin-top: 24px;
+  gap: 23px clamp(24px, 4vw, 44px);
+  margin-top: clamp(24px, 3.5vw, 35px);
 }
 
 .code-walkthrough .code-explanation, .code-walkthrough .code-example { min-width: 0; }
 
-.code-walkthrough .code-explanation h3 {
-  font-size: clamp(1.11rem, 3.3vw, 1.3rem);
-  line-height: 1.23;
+.code-walkthrough #code-topic-heading {
+  font-size: clamp(1.22rem, 3.3vw, 1.6rem);
+  line-height: 1.22;
+  letter-spacing: -.02em;
 }
 
-.code-walkthrough .code-explanation p { margin-top: 9px; }
+.code-walkthrough .code-explanation p { max-width: 57ch; margin-top: 10px; }
 
 .code-walkthrough #code-proof {
-  margin-top: 13px;
-  padding-top: 11px;
-  border-top: 1px solid #ddd;
-  color: #484848;
-  font-size: .9rem;
-  line-height: 1.48;
+  margin-top: 19px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.5;
 }
 
 .code-walkthrough #code-example-label {
-  margin: 0 0 7px;
-  color: #484848;
-  font-size: .84rem;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .9rem;
   font-weight: 660;
 }
 
@@ -684,12 +676,12 @@ main.shell { padding-block: 34px 58px; }
   max-width: 100%;
   overflow: auto;
   margin: 0;
-  padding: 15px 17px;
+  padding: clamp(13px, 2.6vw, 24px);
   border: 1px solid #252525;
   border-radius: 5px;
   color: #f7f7f7;
   background: #161616;
-  font: .83rem/1.61 ui-monospace, Consolas, "Liberation Mono", monospace;
+  font: .88rem/1.65 ui-monospace, Consolas, "Liberation Mono", monospace;
   tab-size: 2;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -699,25 +691,30 @@ main.shell { padding-block: 34px 58px; }
 .code-walkthrough pre::selection, .code-walkthrough pre code::selection { color: #111; background: #fff; }
 
 .code-walkthrough .code-scope {
-  margin-top: 20px;
-  padding-top: 13px;
-  border-top: 1px solid #ddd;
-  color: #484848;
-  font-size: .86rem;
-  line-height: 1.46;
+  margin-top: clamp(23px, 4vw, 40px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .89rem;
+  line-height: 1.5;
 }
 
-@media (max-width: 640px) {
-  .code-walkthrough .code-columns { grid-template-columns: minmax(0, 1fr); margin-top: 19px; }
+.code-walkthrough .code-scope h2 { color: var(--ink); }
+.code-walkthrough .code-scope p { max-width: 70ch; margin-top: 5px; }
+.code-walkthrough .demo-footnote { margin-top: 10px; color: var(--muted); font-size: .84rem; }
+
+@media (max-width: 675px) {
+  .code-walkthrough .code-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 360px) {
-  .masthead .environment-label { display: none; }
-  .code-walkthrough .code-dialog-header { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
-  .code-walkthrough .code-dialog-header button { flex: none; }
-  .code-walkthrough .code-topics { gap: 3px; padding: 4px; }
-  .code-walkthrough .code-topics button { padding-inline: 5px; font-size: .82rem; }
-  .code-walkthrough pre { padding: 10px 11px; }
+  .masthead .header-line:has(.code-entry) { column-gap: 9px; }
+  .masthead .header-line:has(.code-entry) .brand { white-space: nowrap; }
+  .masthead .header-actions:has(.code-entry) { column-gap: 6px; justify-content: flex-end; }
+  .masthead .header-actions:has(.code-entry) .environment-label { display: none; }
+  .code-walkthrough .code-topics { display: flex; gap: 3px; padding: 4px; }
+  .code-walkthrough .code-topics button { padding-inline: 5px; font-size: .84rem; }
+  .code-walkthrough pre { padding: 11px; font-size: .8rem; }
 }
   </style>
 </head>
@@ -728,7 +725,7 @@ main.shell { padding-block: 34px 58px; }
       <p class="brand">Lacchi Software</p>
       <div class="header-actions">
         <p class="environment-label">Synthetic data</p>
-        <button type="button" class="button-link code-entry" id="view-code" aria-haspopup="dialog">View code</button>
+        <a class="button-link code-entry" id="view-code" href="?tour=code">Tour our code</a>
         <button type="button" class="button-link" id="reset">Reset demo</button>
       </div>
     </div>
@@ -741,6 +738,7 @@ main.shell { padding-block: 34px 58px; }
         <div class="tracker-title">
           <h1 id="tracker-heading" tabindex="-1">Label tracker</h1>
           <p>Track label records from extraction through second review. Open a record to inspect the source, edit fields, or record a decision.</p>
+          <a class="button-link" id="tour-code-hero" href="?tour=code">Tour our code</a>
         </div>
         <div class="batch-actions">
           <button type="button" class="button" id="batch-findings" aria-haspopup="dialog">Batch findings</button>
@@ -844,44 +842,38 @@ main.shell { padding-block: 34px 58px; }
         <ol id="history" hidden></ol>
       </details>
     </section>
-  </main>
 
-  <dialog class="code-welcome" id="welcome-dialog" aria-labelledby="code-welcome-heading" aria-describedby="code-welcome-intro">
-    <div class="code-welcome-body">
-      <h2 id="code-welcome-heading">EPA label pilot demo</h2>
-      <p id="code-welcome-intro">Review a fictional label, or see the code behind the tracker’s security, reliability, and maintenance.</p>
-      <div class="button-row">
-        <button class="button primary" type="button" id="welcome-open" autofocus>Open demo</button>
-        <button class="button" type="button" id="welcome-code">View code</button>
-      </div>
-    </div>
-  </dialog>
-  <dialog class="code-walkthrough" id="code-dialog" aria-labelledby="code-title">
-    <div class="code-walkthrough-body">
-      <header class="code-dialog-header">
-        <h2 id="code-title" tabindex="-1">How the tracker is built</h2>
-        <button type="button" class="button" id="close-code">Close</button>
-      </header>
-      <p class="code-intro">Three examples from the code running this demo.</p>
-      <div class="code-topics" role="group" aria-label="Code walkthrough topics">
-        <button type="button" class="button" data-code-topic="security" aria-pressed="true">Security</button>
-        <button type="button" class="button" data-code-topic="reliability" aria-pressed="false">Reliability</button>
-        <button type="button" class="button" data-code-topic="maintenance" aria-pressed="false">Maintenance</button>
-      </div>
-      <div class="code-columns" id="code-details">
-        <section class="code-explanation" aria-labelledby="code-topic-heading">
-          <h3 id="code-topic-heading" aria-live="polite"></h3>
-          <p id="code-description"></p>
-          <p id="code-proof"></p>
+    <section class="code-walkthrough" id="code-tour" aria-labelledby="code-title" hidden>
+      <nav class="code-nav" aria-label="Return to the demo"><a class="button-link" id="back-from-code" href="?">Back to label tracker</a></nav>
+      <div class="code-walkthrough-body">
+        <header class="code-page-heading">
+          <h1 id="code-title" tabindex="-1">Tour our code</h1>
+          <p class="code-intro" id="code-intro">These three examples come from the code running this demo. They’re a small sample of how we would build for EPA’s pilot. Open a topic to see what works here and what we would add for a shared deployment.</p>
+        </header>
+        <div class="code-topics" role="group" aria-label="Code tour topics">
+          <button type="button" class="button" data-code-topic="security" aria-pressed="true">Security</button>
+          <button type="button" class="button" data-code-topic="reliability" aria-pressed="false">Reliability</button>
+          <button type="button" class="button" data-code-topic="maintenance" aria-pressed="false">Maintenance</button>
+        </div>
+        <div class="code-columns" id="code-details">
+          <section class="code-explanation" aria-labelledby="code-topic-heading">
+            <h2 id="code-topic-heading" aria-live="polite"></h2>
+            <p id="code-description"></p>
+            <p id="code-proof"></p>
+          </section>
+          <section class="code-example" aria-labelledby="code-example-label">
+            <h2 id="code-example-label"></h2>
+            <pre tabindex="0" aria-label="JavaScript code excerpt"><code id="code-snippet"></code></pre>
+          </section>
+        </div>
+        <section class="code-scope" aria-labelledby="code-scope-heading">
+          <h2 id="code-scope-heading">What we would add for EPA</h2>
+          <p id="code-next"></p>
         </section>
-        <section class="code-example" aria-labelledby="code-example-label">
-          <h3 id="code-example-label"></h3>
-          <pre tabindex="0" aria-label="JavaScript code excerpt"><code id="code-snippet"></code></pre>
-        </section>
+        <p class="demo-footnote">This prototype uses fictional labels and simulated reviewer roles.</p>
       </div>
-      <p class="code-scope">This demo runs in the browser with fictional data and simulated reviewer roles. A shared deployment would enforce reviewer permissions on the server.</p>
-    </div>
-  </dialog>
+    </section>
+  </main>
   <dialog class="report-dialog" id="findings-dialog" aria-labelledby="findings-heading">
     <div class="dialog-body">
       <h2 id="findings-heading" tabindex="-1">Findings report</h2>
@@ -927,7 +919,6 @@ main.shell { padding-block: 34px 58px; }
     const statuses = { draft: 'Draft', in_review: 'In review', changes_requested: 'Changes requested', approved: 'Approved' };
     const storageKey = 'lacchi-label-tracker-v1';
     const previousKey = 'lacchi-label-workspace-v1';
-    const welcomeKey = 'lacchi-label-tracker-welcome-v1';
     const byId = id => document.getElementById(id);
     const percentFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 12, useGrouping: false });
     const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -1088,12 +1079,35 @@ main.shell { padding-block: 34px 58px; }
       });
     }
 
-    function updateURL(id) {
+    function trackerURL(id, tour = false) {
       const url = new URL(location.href);
       if (id) url.searchParams.set('record', id);
       else url.searchParams.delete('record');
+      if (tour) url.searchParams.set('tour', 'code');
+      else url.searchParams.delete('tour');
+      return url;
+    }
+
+    function updateURL(id, tour = false) {
+      const url = trackerURL(id, tour);
       if (url.href === location.href) return;
       try { history.pushState(null, '', url); } catch { /* In a restricted local browser, the view can still change. */ }
+    }
+
+    function setView(tour = false) {
+      const id = currentRecord?.id ?? null;
+      byId('code-tour').hidden = !tour;
+      byId('tracker-view').hidden = tour || !!id;
+      byId('record-view').hidden = tour || !id;
+      const openLink = byId('view-code');
+      openLink.href = trackerURL(id, true).href;
+      if (tour) openLink.setAttribute('aria-current', 'page');
+      else openLink.removeAttribute('aria-current');
+      byId('tour-code-hero').href = trackerURL(null, true).href;
+      const backLink = byId('back-from-code');
+      backLink.href = trackerURL(id).href;
+      backLink.textContent = id ? 'Back to label record' : 'Back to label tracker';
+      document.title = tour ? 'Tour our code | Lacchi Software' : 'Label tracker | Lacchi Software';
     }
 
     function openRecord(id, navigate = true) {
@@ -1121,8 +1135,7 @@ main.shell { padding-block: 34px 58px; }
       announce('');
       refreshControls();
       refreshHistory();
-      byId('tracker-view').hidden = true;
-      byId('record-view').hidden = false;
+      setView();
       if (navigate) updateURL(id);
       byId('record-heading').focus();
     }
@@ -1132,8 +1145,7 @@ main.shell { padding-block: 34px 58px; }
       saveOpenDraft();
       currentRecord = null;
       renderTracker();
-      byId('record-view').hidden = true;
-      byId('tracker-view').hidden = false;
+      setView();
       if (navigate) updateURL(null);
       if (restoreFocus) (byId(`queue-open-${previousId}`) || byId('tracker-heading')).focus();
     }
@@ -1149,6 +1161,7 @@ main.shell { padding-block: 34px 58px; }
         title: 'Keep reviewer notes as plain text',
         description: 'The tracker treats reviewer notes as text. The same rendering helper is used in the activity log and the findings report, so the browser displays the words without interpreting them as page instructions.',
         proof: 'Try an editor note like “Check <rev 04>” and open View findings. The angle brackets appear exactly as written.',
+        next: 'Enforce reviewer permissions on the server, validate incoming files, and log who changed or approved each record.',
         label: 'Render a text value',
         implementation: element,
       },
@@ -1156,6 +1169,7 @@ main.shell { padding-block: 34px 58px; }
         title: 'Tie an approval to the reviewed version',
         description: 'When a saved edit changes the record, the tracker moves it back to Draft and clears the old decision and approval date. The second reviewer can then decide on the revised record.',
         proof: 'Open an approved label, edit a reviewed field, and choose Save edits. The change is logged and the record returns to Draft.',
+        next: 'Automate tests for review and export, protect saved records against conflicting edits, and verify that backups can be restored.',
         label: 'Reopen a record after an edit',
         implementation: reopenAfterEdit,
       },
@@ -1163,6 +1177,7 @@ main.shell { padding-block: 34px 58px; }
         title: 'Compute totals in one place',
         description: 'The queue, batch findings, and tracker JSON each use the same batch summary. Status counts and open differences come from the saved records, so fixing the counting rule takes one change.',
         proof: 'Save a correction and compare the queue with Batch findings or Export tracker. They reflect the same saved change.',
+        next: 'Document the data format and how to make changes. Version the export format and test updates against older records so tools that read the exports keep working.',
         label: 'Summarize the saved records',
         implementation: summarizeRecords,
       },
@@ -1173,6 +1188,7 @@ main.shell { padding-block: 34px 58px; }
       byId('code-topic-heading').textContent = topic.title;
       byId('code-description').textContent = topic.description;
       byId('code-proof').textContent = topic.proof;
+      byId('code-next').textContent = topic.next;
       byId('code-example-label').textContent = topic.label;
       byId('code-snippet').textContent = topic.implementation.toString().split(/\r?\n/)
         .map((line, index) => index ? line.replace(/^ {4}/, '') : line).join('\n');
@@ -1184,27 +1200,26 @@ main.shell { padding-block: 34px 58px; }
       codeFrame.scrollTop = 0;
     }
 
-    function openCode(trigger) {
+    function openCode(trigger, navigate = true) {
       codeReturnFocus = trigger;
       showCodeTopic('security');
-      byId('code-dialog').showModal();
+      setView(true);
+      if (navigate) updateURL(currentRecord?.id, true);
       byId('code-title').focus();
     }
 
-    function welcomeWasSeen() {
-      try { if (localStorage.getItem(welcomeKey) === '1') return true; } catch { /* Try session storage. */ }
-      try { return sessionStorage.getItem(welcomeKey) === '1'; } catch { return false; }
+    function closeCode(navigate = true) {
+      setView();
+      if (navigate) updateURL(currentRecord?.id);
+      const returnTarget = codeReturnFocus?.getClientRects().length ? codeReturnFocus : byId(currentRecord ? 'record-heading' : 'tracker-heading');
+      returnTarget.focus();
+      codeReturnFocus = null;
     }
 
-    function leaveWelcome(showCode = false) {
-      try { localStorage.setItem(welcomeKey, '1'); }
-      catch {
-        try { sessionStorage.setItem(welcomeKey, '1'); } catch { /* Dismiss it for this page when storage is unavailable. */ }
-      }
-      byId('welcome-dialog').close();
-      const heading = byId('tracker-heading');
-      if (showCode) openCode(heading);
-      else heading.focus();
+    function activateRoute(event, callback) {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      callback();
     }
 
     function buildFields() {
@@ -1566,15 +1581,13 @@ main.shell { padding-block: 34px 58px; }
       });
     }
     byId('reset').addEventListener('click', () => byId('reset-dialog').showModal());
-    byId('welcome-open').addEventListener('click', () => leaveWelcome());
-    byId('welcome-code').addEventListener('click', () => leaveWelcome(true));
-    byId('welcome-dialog').addEventListener('cancel', event => {
-      event.preventDefault();
-      leaveWelcome();
-    });
-    byId('view-code').addEventListener('click', event => openCode(event.currentTarget));
-    byId('close-code').addEventListener('click', () => byId('code-dialog').close());
-    byId('code-dialog').addEventListener('close', () => codeReturnFocus?.focus());
+    for (const id of ['view-code', 'tour-code-hero']) {
+      byId(id).addEventListener('click', event => activateRoute(event, () => {
+        if (byId('code-tour').hidden) openCode(event.currentTarget);
+        else byId('code-title').focus();
+      }));
+    }
+    byId('back-from-code').addEventListener('click', event => activateRoute(event, () => closeCode()));
     for (const button of document.querySelectorAll('[data-code-topic]')) {
       button.addEventListener('click', () => showCodeTopic(button.dataset.codeTopic));
     }
@@ -1589,9 +1602,17 @@ main.shell { padding-block: 34px 58px; }
     });
 
     function openFromURL(initial = false) {
-      const id = new URL(location.href).searchParams.get('record');
-      if (definitions.some(item => item.id === id)) openRecord(id, false);
-      else showTracker(false, !initial);
+      const params = new URL(location.href).searchParams;
+      const id = params.get('record');
+      const tour = params.get('tour') === 'code';
+      const wasTour = !byId('code-tour').hidden;
+      if (definitions.some(item => item.id === id)) {
+        if (currentRecord?.id !== id) openRecord(id, false);
+      } else if (currentRecord || initial) {
+        showTracker(false, !initial && !tour);
+      }
+      if (tour) openCode(null, false);
+      else if (wasTour) closeCode(false);
     }
 
     addEventListener('popstate', () => {
@@ -1599,7 +1620,6 @@ main.shell { padding-block: 34px 58px; }
       openFromURL();
     });
     openFromURL(true);
-    if (!currentRecord && !welcomeWasSeen()) byId('welcome-dialog').showModal();
   </script>
 </body>
 </html>
